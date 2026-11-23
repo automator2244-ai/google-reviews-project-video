@@ -18,3 +18,9 @@ google-reviews-vet/out/*.log
 google-reviews-vet/out/draft.mp4
 google-reviews-vet/assets/img/cand/
 google-reviews-vet/assets/img/lock-src.jpg
+google-reviews-vet-direct/.hyperframes/
+google-reviews-vet-direct/renders/
+google-reviews-vet-direct/out/work-*/
+google-reviews-vet-direct/out/.*
+google-reviews-vet-direct/out/*.log
+google-reviews-vet-direct/out/draft.mp4
