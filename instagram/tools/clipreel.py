@@ -8,6 +8,7 @@ clip.json:
 {
   "mood": "light",              # music mood from music.json (or "music": "<track name>")
   "music_vol": 0.5,             # 0.5 for silent footage, about 0.12 under a voice
+  "duck": true,                 # for a mix of spoken and silent shots: music drops only while the voice is on
   "shots": [                    # hard cuts, in order
     {"src": "footage/1551.mp4", # path relative to instagram/
      "ss": 0.0, "dur": 2.4,     # where to start in the source, and how long the shot is on screen
@@ -170,8 +171,14 @@ def build(post):
         last = f"v{j + 1}"
     mi = n + len(pngs)
     fade = max(total - 1.2, 0)
-    fc += (f"[{mi}:a]volume={vol},afade=t=in:d=0.3,afade=t=out:st={fade:.3f}:d=1.2[m];"
-           f"[voice][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[a]")
+    if spec.get("duck"):
+        # music at full level between the spoken parts, pulled down while Benaya talks
+        fc += (f"[voice]asplit=2[vo][key];[{mi}:a]volume={vol},afade=t=in:d=0.3,afade=t=out:st={fade:.3f}:d=1.2[m0];"
+               f"[m0][key]sidechaincompress=threshold=0.015:ratio=12:attack=15:release=350[m];"
+               f"[vo][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[a]")
+    else:
+        fc += (f"[{mi}:a]volume={vol},afade=t=in:d=0.3,afade=t=out:st={fade:.3f}:d=1.2[m];"
+               f"[voice][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[a]")
     out = os.path.join(post, "reel.mp4")
     cmd += ["-filter_complex", fc, "-map", f"[{last}]", "-map", "[a]", "-t", f"{total:.3f}",
             "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", str(FPS),

@@ -26,3 +26,18 @@ cp ../../google-reviews-v2/assets/video/personal.mp4 bnaya-personal.mp4
 **רישיון:** כל הקטעים מסומנים באתר "Mixkit Stock Video Free License" (נבדק ב-19.11.2026, בכל עמוד בנפרד). לא משתמשים בקטעים שמסומנים "Restricted License": כל קטעי הווטרינרים באתר כאלה, ולכן אין כאן וטרינר בצילום.
 לא הצלחתי לקרוא מכאן את נוסח הרישיון המלא, רק את הסימון בכל עמוד. כדאי שבניה יפתח פעם אחת את mixkit.co/license ויוודא שהשימוש המסחרי ברשתות מותר.
 לא מציגים אדם מזוהה מקטע סטוק כלקוח של מרפאה או כמי שממליץ.
+
+## נוספו ב-30.11 (סרטון כללי לכל העסקים)
+
+```bash
+for id in 43233 51651 205 1808; do curl -sL -o $id.mp4 https://assets.mixkit.co/videos/$id/$id-1080.mp4; done
+```
+
+| קובץ | מה רואים | עמוד המקור |
+|---|---|---|
+| 43233 | ספר מראה ללקוח את התספורת | mixkit.co/free-stock-video/barber-showing-the-haircut-to-his-client-43233/ |
+| 51651 | טיפול ציפורניים | mixkit.co/free-stock-video/a-delicate-womans-hand-with-red-polish-nails-receives-a-51651/ |
+| 205 | מוזגים קפה ללקוחה | mixkit.co/free-stock-video/a-waiter-serves-coffee-to-a-customer-205/ |
+| 1808 | ידיים מקלידות בלפטופ | mixkit.co/free-stock-video/close-up-shot-of-a-person-typing-on-a-laptop-1808/ |
+
+כולם מסומנים "Mixkit Stock Video Free License" (נבדק 30.11.2026). בקטע של הספר חותכים את החלק התחתון, כי על הגלימה יש לוגו.
