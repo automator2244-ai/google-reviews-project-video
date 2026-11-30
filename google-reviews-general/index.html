@@ -1877,7 +1877,7 @@
             <div class="fn-ic"><i class="ic" data-icon="message-circle"></i><div class="fn-ring"></div></div>
             <div class="fn-txt">
               <div class="fn-title">הודעה בוואטסאפ</div>
-              <div class="fn-sub">מהמספר של העסק, עם קישור אישי</div>
+              <div class="fn-sub">בשם העסק, עם קישור אישי</div>
               <div class="fn-remind" id="fn-remind"><i class="ic" data-icon="bell"></i><span>ומי שלא הספיק? תזכורת אחת.</span></div>
             </div>
           </div>
@@ -1923,7 +1923,7 @@
           </div>
         </div>
 
-        <div id="s6-search" class="card"><i class="ic" data-icon="search"></i><span>מספרה קרוב אליי</span></div>
+        <div id="s6-search" class="card"><i class="ic" data-icon="search"></i><span>קוסמטיקאית קרוב אליי</span></div>
         <div class="res-list" id="s6-list" data-layout-allow-overlap>
           <div class="res card" id="k1" style="top: 0">
             <div>
@@ -1958,8 +1958,8 @@
       <section id="s7" class="scene clip" dir="rtl" lang="he" data-start="41.4" data-duration="5.4" data-track-index="1">
         <div class="chips">
           <div class="chip card" id="chip1">
-            <div class="chip-ic"><i class="ic" data-icon="phone"></i></div>
-            <div class="chip-txt">מהמספר הקיים של העסק</div>
+            <div class="chip-ic"><i class="ic" data-icon="coffee"></i></div>
+            <div class="chip-txt">אפס עבודה לצוות</div>
           </div>
           <div class="chip card" id="chip2">
             <div class="chip-ic"><i class="ic" data-icon="plug"></i></div>
@@ -1983,7 +1983,7 @@
         <div class="cap-inner" dir="rtl" lang="he">הלקוחות מרוצים. <span class="hl">הם פשוט לא כותבים.</span></div>
       </div>
       <div class="cap clip" id="cap4" data-start="16.2" data-duration="3.95" data-track-index="5">
-        <div class="cap-inner" dir="rtl" lang="he">באותו יום, הודעה <span class="hl">מהמספר של העסק.</span></div>
+        <div class="cap-inner" dir="rtl" lang="he">באותו יום, הודעה <span class="hl">בוואטסאפ.</span></div>
       </div>
       <div class="cap clip" id="cap5" data-start="20.1" data-duration="2.95" data-track-index="5">
         <div class="cap-inner" dir="rtl" lang="he">כל לקוח מקבל <span class="hl">קישור אישי לביקורת.</span></div>
@@ -2202,24 +2202,22 @@
           // ---------------- Scene 1: the search (0 to 5.4) ----------------
           tl.fromTo("#s1-search", { opacity: 0, y: -50, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 0.15);
           const TAIL = " קרוב אליי";
-          const W = ["מסעדה", "מוסך", "מספרה"];
-          // type the first query, then swap the business type twice: this video is for every business
+          const W = ["מספרה", "מוסך", "וטרינר", "קוסמטיקאית"];
+          // type the first query, then swap the business type a few times: this video is for every business
           function qAt(e) {
             const full = W[0] + TAIL;
-            if (e < 0.9) return full.slice(0, Math.round((e / 0.9) * full.length));
-            const seg = (e0, from, to) => {
-              const k = e - e0;
-              if (k < 0.18) return from.slice(0, Math.round(from.length * (1 - k / 0.18))) + TAIL;
-              if (k < 0.5) return to.slice(0, Math.round(to.length * ((k - 0.18) / 0.32))) + TAIL;
-              return to + TAIL;
-            };
-            if (e < 1.3) return full;
-            if (e < 2.0) return seg(1.3, W[0], W[1]);
-            return seg(2.0, W[1], W[2]);
+            if (e < 0.8) return full.slice(0, Math.round((e / 0.8) * full.length));
+            const T0 = 1.15, STEP = 0.7;
+            if (e < T0) return full;
+            const i = Math.min(W.length - 2, Math.floor((e - T0) / STEP));
+            const k = e - T0 - i * STEP, from = W[i], to = W[i + 1];
+            if (k < 0.13) return from.slice(0, Math.round(from.length * (1 - k / 0.13))) + TAIL;
+            if (k < 0.34) return to.slice(0, Math.round(to.length * ((k - 0.13) / 0.21))) + TAIL;
+            return to + TAIL;
           }
           const qi = { v: 0 };
-          tl.fromTo(qi, { v: 0 }, { v: 2.55, duration: 2.55, ease: "none", onUpdate: () => ($("q-text").textContent = qAt(qi.v)) }, 0.55);
-          for (let t = 3.15, on = false; t < 5.4; t += 0.45, on = !on) tl.set("#q-caret", { opacity: on ? 1 : 0 }, t);
+          tl.fromTo(qi, { v: 0 }, { v: 3.3, duration: 3.3, ease: "none", onUpdate: () => ($("q-text").textContent = qAt(qi.v)) }, 0.55);
+          for (let t = 3.9, on = false; t < 5.4; t += 0.45, on = !on) tl.set("#q-caret", { opacity: on ? 1 : 0 }, t);
           tl.fromTo("#s1-map", { opacity: 0, y: 40, clipPath: "inset(0% 0% 100% 0% round 40px)" }, { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 40px)", duration: 0.8, ease: "power3.out" }, 1.0);
           ["#pin1", "#pin2", "#pin3"].forEach((s, i) => {
             tl.fromTo(s, { opacity: 0, y: -70, scale: 0.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(2.2)" }, 1.55 + i * 0.14);
