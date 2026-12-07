@@ -5,6 +5,7 @@ work_dir holds: videos.txt shorts.txt streams.txt (yt-dlp listing),
 dates_*.json (exact dates), datasets.txt (johnvc transcript dataset URLs, already
 downloaded to dl/t*.json; supreme_coder results in dl/s*.json), guide.md (Hebrew guide).
 """
+import html
 import json
 import sys
 from datetime import datetime, timezone
@@ -50,7 +51,7 @@ for f in sorted((work / "dl").glob("s*.json")):
         det = it.get("videoDetails") or {}
         vid = det.get("videoId") or (it.get("inputUrl") or "").split("v=")[-1]
         if vid and vid not in items and it.get("transcript"):
-            items[vid] = {"video_id": vid, "title": det.get("title"), "timestamped": it["transcript"],
+            items[vid] = {"video_id": vid, "title": det.get("title"), "timestamped": [dict(seg, text=html.unescape(seg.get("text") or "")) for seg in it["transcript"]],
                           "is_generated": it.get("isGenerated"), "language_code": it.get("languageCode"),
                           "video_duration_seconds": det.get("lengthSeconds") or 0}
             channel_id = channel_id or det.get("channelId") or ""
@@ -58,7 +59,7 @@ for f in sorted((work / "dl").glob("s*.json")):
 channel = {"name": NAME, "handle": HANDLE, "channel_id": channel_id,
            "url": f"https://www.youtube.com/{HANDLE}",
            "updated": datetime.now().strftime("%Y-%m-%d %H:%M"),
-           "source": "Apify johnvc/YoutubeTranscripts; exact upload dates from grow_media/youtube-channel-video-scraper",
+           "source": "Apify johnvc/YoutubeTranscripts and supreme_coder/youtube-transcript-scraper; exact upload dates from grow_media/youtube-channel-video-scraper",
            "dates": "exact"}
 (folder / "channel.json").write_text(json.dumps(channel, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -101,7 +102,7 @@ drive.mkdir(exist_ok=True)
 for old in drive.glob("*.md"):
     old.unlink()
 
-LIMIT = 350_000
+LIMIT = 340_000  # Google Docs limit is 350k characters; keep a margin
 EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 videos.sort(key=lambda v: v["when"] or EPOCH, reverse=True)
 newest = videos[0]["date"] if videos else ""
@@ -184,3 +185,9 @@ nodate = [v["id"] for v in videos if not v["when"]]
 print(f"transcripts: {len(videos)} of {len(order)}; missing {len(missing)}: {missing}; no date: {nodate}")
 for f in sorted(drive.glob("*.md")):
     print(f"{f.stat().st_size:>9}  {f.name}")
+
+# House rule: no long dashes anywhere in our output, not even inside titles or transcripts.
+for f in list(folder.glob("*.md")) + list(folder.glob("*.jsonl")) + list(drive.glob("*.md")):
+    t = f.read_text(encoding="utf-8")
+    if "\u2014" in t or "\u2013" in t:
+        f.write_text(t.replace("\u2014", "-").replace("\u2013", "-"), encoding="utf-8")
