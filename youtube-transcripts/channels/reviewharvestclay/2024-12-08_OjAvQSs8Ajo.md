@@ -1,0 +1,12 @@
+# Now when it comes to how your website ranks on Google there are a couple hundred ranking factors, bu
+
+- video: https://www.youtube.com/watch?v=OjAvQSs8Ajo
+- channel: Clay From Review Harvest (@reviewharvestclay)
+- date: 2024-12-08 (approximate)
+- duration: 1m
+- type: video
+- transcript: en, auto-generated
+
+[00:00] here's some really good news and some really bad news about your Google business profile the bad news is that there's really only four things that can be done on your Google business profile to help rank better on Google and the good news is that there's really only four things that can be done to rank better on your Google business profile marketing companies are going to tell you that you have to have your q&as all filled out and you have to respond to every single Google review with the exact keywords in your area and you got to have the most SEO optimized subcription for your Google business profile you got to geotag your images and I'm sorry to tell you that literally none of that matters
+[00:30] those four things are is one your main business category so if you're a plumber make sure it says Plumbing two having your main keyword in the title of your business so it's technically called keyword stuff stuffing Google may tell you to change it if they do uh you know take it down so if you're a pressure washer have pressure washing in your title number three is your reviews so how many reviews you have the quality of the reviews those matter and the fourth one is kind of off Google Business profiles it's kind of a whole another rabbit hole and it's basically that website that's linked as your as your website on your Google business profile what is the SEO of that site like the on page off page citations all that stuff that's kind of the fourth criteria but
+[01:01] that's kind of beyond the scope the Google business profile is very simple so if the first one is just the name of your business and the second one is your main business category the the fourth one is like your website it's a whole another ball game uh the third one is just reviews and that's really the most controllable one so just get a lot of reviews get a lot of high quality reviews it's not too hard figure out a system use review Harvest use something else use your CRM but ask people via text and email and remind them for reviews make it easy give them a link incentivize for the common good like donating meal to feed America and I hope this helps you crush it good luck

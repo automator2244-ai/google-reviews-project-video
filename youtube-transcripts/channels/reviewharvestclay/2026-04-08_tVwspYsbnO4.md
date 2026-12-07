@@ -1,0 +1,14 @@
+# We Stopped Begging for Google Reviews | Here's What Happened
+
+- video: https://www.youtube.com/watch?v=tVwspYsbnO4
+- channel: Clay From Review Harvest (@reviewharvestclay)
+- date: 2026-04-08 (approximate)
+- duration: 2m
+- type: video
+- transcript: en, auto-generated
+
+[00:00] What were you doing before you started using Review Harvest? What were What was your process of getting reviews? >> You know how many reviews we have we we received in the last 2 weeks? >> I I do know I know that one location has gotten 49 new and 16 updated. And the other location that's a a little bit smaller location, but I think they've gotten like 20, right? >> Well, the the other one we've gotten 14 new ones and seven seven updated ones. If I could tell you that's like crazy. Um how did we do it before? Um we begged and we pleaded. And
+[00:30] you see that our customers love us, are happy with us. We have very low customer attrition, my customer churn. Um we get referrals all the time from existing customers. We have customers when they leave us, they often come back, you know? So so it's not that we don't offer a good service and that they don't care about us. But if we clean for you every week, we send out a uh we call it a quality card or a scorecard after every visit and we ask for a review every visit. When we we
+[01:01] communicate with our customers a lot by text as well as email and phone. And if somebody says something nice to us, we'll say, "Hey, that's so awesome. Would you mind posting this?" And we send them the link. We know we can't bribe our customers to leave reviews, but we do let them know that it's important to us. Yeah. And a lot of times people tell us that they'll give us Of course we'll give you a review. And then they don't. And then all of a sudden I mean we had we had been 223 reviews in in our bigger office and you just added 49. I mean that's like 20 and
+[01:33] almost 25%. It's more than 20%. >> Yeah. Yeah. No, for sure. What's been the favorite part of Review Harvest so far? >> I mean from us it's it's so automated, right? And I have to tell you I am not a techy person. I appreciate um and love technology, but I don't even know how to turn on um my television. I watch my television on my phone. So the fact that I got on the phone with you and I think 5 minutes later everything is automated. We had two different
+[02:04] companies, right? I have two different accounts for my two different offices. They were both connected. So, now when my customer gets cleaned the first time, it's that you can send out um and and then you have a whole follow-up and then I can go on to the dashboard and see it all. I'm really impressed. I tell you my husband said said this this review Harvest is lightning in a bottle. >> Well, we're going to we're going to have to clip that part so everybody knows that. I appreciate it. Well, that's awesome. We appreciate the kind words and
