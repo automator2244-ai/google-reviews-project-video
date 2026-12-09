@@ -24,3 +24,9 @@ google-reviews-vet-direct/out/work-*/
 google-reviews-vet-direct/out/.*
 google-reviews-vet-direct/out/*.log
 google-reviews-vet-direct/out/draft.mp4
+google-reviews-vet-periodic/.hyperframes/
+google-reviews-vet-periodic/renders/
+google-reviews-vet-periodic/out/work-*/
+google-reviews-vet-periodic/out/.*
+google-reviews-vet-periodic/out/*.log
+google-reviews-vet-periodic/out/draft.mp4
