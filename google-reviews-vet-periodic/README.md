@@ -20,7 +20,7 @@
 |---|---|
 | `out/final-vet-periodic.mp4` | הסרטון המוכן: אנימציה וכרטיס סיום, במהירות 1.08 (50 שניות) |
 
-עוד אין קישור. כשבניה יגיד למי: `scripts/publish-shared.sh vet-periodic-v1 ../google-reviews-vet-periodic/out/final-vet-periodic.mp4 --thumb-at 18.6`, ואז `publish.sh --shared vet-periodic-v1 --segment vet --name ... --phone ...`.
+עלה כסרטון משותף `vet-periodic-v1` (10.12). קישורים: המרכז הוטרינרי יפו (לשונית "נייחים", שורה 4) https://go.ezpath-ai.com/v/x98x2fcj. לעסק נוסף: `publish.sh --shared vet-periodic-v1 --segment vet --name ... --phone ...`.
 
 ## הפקה מחדש
 
