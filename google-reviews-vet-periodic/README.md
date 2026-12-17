@@ -22,10 +22,15 @@
 
 עלה כסרטון משותף `vet-periodic-v1` (10.12). קישורים: המרכז הוטרינרי יפו (לשונית "נייחים", שורה 4) https://go.ezpath-ai.com/v/x98x2fcj. לעסק נוסף: `publish.sh --shared vet-periodic-v1 --segment vet --name ... --phone ...`.
 
+## עדכון 17.12.2026: בלי קפיצות
+
+ההאצה פי 1.08 ב-`join.sh` זרקה כ-2 פריימים בשנייה, וזה נראה כמו גמגום. עכשיו האנימציה וכרטיס הסיום (`cards/outro.html`, נשמר ב-`out/outro.mp4`) מרונדרים ב-`--fps 250/9` (30 חלקי 1.08), וההאצה נוחתת בדיוק על 30 בלי לזרוק פריים, עם פריים מפתח כל 2 שניות. הטקסט לא השתנה. עלה כסרטון משותף `vet-periodic-v2`, והנמענים של `vet-periodic-v1` הועברו אליו (אותם קישורים).
+
 ## הפקה מחדש
 
 ```bash
 cd google-reviews-vet-periodic
-npx hyperframes@0.8.140 render -q delivery -o out/google-reviews-vet-periodic-full.mp4
+npx hyperframes@0.8.140 render -q delivery --fps 250/9 -o out/google-reviews-vet-periodic-full.mp4
+npx hyperframes@0.8.140 render -c cards/outro.html -q delivery --fps 250/9 -o out/outro.mp4
 ./join.sh
 ```
