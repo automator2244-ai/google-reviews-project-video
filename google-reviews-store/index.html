@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>ביקורות בגוגל לחנויות עם אתר וסניף</title>
+    <title>ביקורות בגוגל לחנויות אונליין שיש להן גם חנות</title>
     <script src="assets/vendor/gsap.min.js"></script>
     <style>
       /* Brand fonts from the EZ.Path.AI site, local copies (SIL OFL 1.1). */
@@ -1562,31 +1562,6 @@
         font-weight: 600;
         color: var(--muted);
       }
-      .fn-ways {
-        margin-top: 10px;
-        display: flex;
-        gap: 14px;
-      }
-      .fn-way {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 6px 20px;
-        border-radius: 24px;
-        background: var(--card);
-        border: 3px solid var(--rule);
-        font-size: 30px;
-        font-weight: 700;
-        color: var(--ink);
-        opacity: 0;
-      }
-      .fn-way svg {
-        width: 30px;
-        height: 30px;
-        fill: none;
-        stroke: var(--accent);
-        stroke-width: 2.2;
-      }
       .fn-remind {
         margin-top: 16px;
         display: inline-flex;
@@ -1800,7 +1775,7 @@
       <!-- Scene 3: customers vs reviews (11 to 15.6) -->
       <section id="s3" class="scene clip" dir="rtl" lang="he" data-start="11.0" data-duration="4.9" data-track-index="1">
         <div class="gap-col" id="gap-a">
-          <div class="gap-lbl">לקוחות החודש</div>
+          <div class="gap-lbl">הזמנות באתר החודש</div>
           <div class="gap-num"><bdi dir="ltr" id="gap-a-n">0</bdi></div>
           <div class="pgrid" id="pgrid-a"></div>
         </div>
@@ -1831,7 +1806,7 @@
                 <div class="nt-app"><i class="ic" data-icon="message-circle"></i></div>
                 <div style="flex: 1">
                   <div class="nt-top"><span class="nt-name">החנות שלכם</span><span class="nt-when">עכשיו</span></div>
-                  <div class="nt-msg">היי נועה, תודה שקנית אצלנו<img class="emo" src="assets/emoji/wave.svg" alt="" /> אם יש לך דקה, ביקורת קצרה...</div>
+                  <div class="nt-msg">היי נועה, תודה שהזמנת מאיתנו<img class="emo" src="assets/emoji/wave.svg" alt="" /> אם יש לך דקה, ביקורת קצרה...</div>
                 </div>
               </div>
             </div>
@@ -1855,7 +1830,7 @@
                   <div class="date-chip">היום</div>
                   <div class="msg-in" id="msg1">
                     <div class="bubble">
-                      <p>היי נועה<img class="emo" src="assets/emoji/wave.svg" alt="" /> תודה שקנית אצלנו!</p>
+                      <p>היי נועה<img class="emo" src="assets/emoji/wave.svg" alt="" /> תודה שהזמנת מאיתנו!</p>
                       <p>אם יש לך דקה, ביקורת קצרה בגוגל תעזור לנו מאוד, וגם ללקוחות חדשים שמחפשים אותנו<img class="emo" src="assets/emoji/pray.svg" alt="" /></p>
                       <div class="meta">15:40</div>
                     </div>
@@ -1911,11 +1886,8 @@
           <div class="fpill" id="fp2" data-layout-allow-overlap><i style="background: #a8521f">ד</i><span>דני</span></div>
           <div class="fpill" id="fp3" data-layout-allow-overlap><i style="background: #2d7fc2">מ</i><span>מיכל</span></div>
           <div class="fnode" id="fn0">
-            <div class="fn-ic"><i class="ic" data-icon="shopping-bag"></i><div class="fn-ring"></div></div>
-            <div class="fn-txt">
-              <div class="fn-title">לקוח קנה אצלכם</div>
-              <div class="fn-ways"><div class="fn-way" id="fw1"><i class="ic" data-icon="cart"></i><span>באתר</span></div><div class="fn-way" id="fw2"><i class="ic" data-icon="store"></i><span>בחנות</span></div></div>
-            </div>
+            <div class="fn-ic"><i class="ic" data-icon="cart"></i><div class="fn-ring"></div></div>
+            <div class="fn-txt"><div class="fn-title">הזמנה באתר</div><div class="fn-sub">כמו בכל יום</div></div>
           </div>
           <div class="fnode" id="fn1">
             <div class="fn-ic"><i class="ic" data-icon="clock"></i><div class="fn-ring"></div></div>
@@ -1963,7 +1935,7 @@
           </div>
           <div class="rv card" id="rv2">
             <div class="rv-row"><div class="rv-who"><i style="background: #a8521f">א</i>איתי ש.</div><span class="rv-new">לפני 4 ימים</span></div>
-            <div class="rv-txt"><span class="stars" data-stars="5"></span><span>"שירות מקסים בחנות"</span></div>
+            <div class="rv-txt"><span class="stars" data-stars="5"></span><span>"שירות מעולה, נזמין שוב"</span></div>
           </div>
           <div class="rv card" id="rv3">
             <div class="rv-row"><div class="rv-who"><i style="background: #2d7fc2">י</i>יעל ב.</div><span class="rv-new">לפני שבוע</span></div>
@@ -2409,8 +2381,6 @@
             tl.fromTo("#fn" + i + " .fn-ic", { opacity: 0, scale: 0.3, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, t);
             tl.fromTo("#fn" + i + " .fn-txt", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, t + 0.08);
           }
-          tl.fromTo("#fw1", { opacity: 0, y: 16, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)" }, 27.55);
-          tl.fromTo("#fw2", { opacity: 0, y: 16, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)" }, 27.75);
           capIn("cap7", 27.45, 30.3);
           // Three customers ride the line, one after the other. Linear, so each passes a node every 0.6s.
           const TRAVEL = 1.8,
