@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="he" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>החלק של בניה עם כתוביות</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Assistant";
+        src: url("assets/fonts/assistant-hebrew.woff2") format("woff2");
+        font-weight: 200 800;
+        font-display: block;
+        unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+      }
+      @font-face {
+        font-family: "Assistant";
+        src: url("assets/fonts/assistant-latin.woff2") format("woff2");
+        font-weight: 200 800;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+2000-206F;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #141a15;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #141a15;
+        font-family: "Assistant", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #pv {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      #caps {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+      }
+      .cl {
+        position: absolute;
+        left: 90px;
+        right: 90px;
+        top: 300px;
+        display: flex;
+        justify-content: center;
+        direction: rtl;
+        opacity: 0;
+      }
+      .cl span.box {
+        display: inline-block;
+        max-width: 900px;
+        padding: 14px 34px 18px;
+        border-radius: 28px;
+        background: rgba(253, 254, 253, 0.96);
+        box-shadow: 0 14px 34px rgba(5, 20, 10, 0.28);
+        color: #141a15;
+        font-size: 58px;
+        font-weight: 800;
+        line-height: 1.24;
+        text-align: center;
+        text-wrap: balance;
+      }
+      .cl b {
+        font-weight: 800;
+        color: #007329;
+      }
+      .cl bdi {
+        unicode-bidi: isolate;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="personal" data-start="0" data-duration="37.75" data-width="1080" data-height="1920">
+      <video id="pv" class="clip" src="assets/video/personal.mp4" data-start="0" data-duration="37.75" data-has-audio="true" data-track-index="0"></video>
+      <div id="caps" class="clip" data-start="0" data-duration="37.75" data-track-index="1" data-track-kind="captions" data-layout-allow-overlap></div>
+    </div>
+    <script>
+      (function () {
+        // [start, end, text] in seconds of this clip; [..] marks words shown in the accent colour
+        const CAPS = [[0.03, 0.954, "היי, כאן בניה."], [0.954, 2.17, "ראיתם עכשיו בקצרה איך זה עובד?"], [2.17, 3.05, "רציתי להגיד עוד כמה מילים."], [3.05, 3.899, "כשאני אחפש רופא שיניים,"], [3.899, 5.526, "אני אכנס לגוגל ובודק מי נמצא באזור שלי,"], [5.526, 6.639, "למי שיש יותר ביקורות טובות."], [6.639, 7.371, "אליו אני מתקשר."], [7.371, 7.929, "אני לא לבד."], [7.929, 9.584, "לפי [Press Ganey], חברת המחקר הגדולה בארצות הברית"], [9.584, 10.36, "לחוויית מטופלים,"], [10.36, 10.961, "ביקורות באינטרנט"], [10.961, 11.899, "הן [השיקול מספר אחת]"], [11.899, 12.602, "בבחירת רופא."], [12.602, 13.73, "עוד לפני המלצה של רופא אחר."], [13.73, 14.507, "ושוב ושוב אני רואה"], [14.507, 15.386, "מרפאות טובות,"], [15.386, 16.317, "שמגיעות אליהן עשרות"], [16.317, 17.09, "מטופלים כל חודש,"], [17.09, 17.735, "ובגוגל יש להן"], [17.735, 19.024, "רק [כמה עשרות ביקורות],"], [19.024, 20.065, "אז בניתי [מערכת פשוטה],"], [20.065, 21.413, "שמעכשיו אחרי כל ביקור,"], [21.413, 22.204, "המטופל שלכם מקבל"], [22.204, 23.175, "הודעה קצרה [בוואטסאפ],"], [23.175, 24.236, "מגיע [בלחיצה אחת]"], [24.236, 25.086, "לכתוב ביקורת בגוגל."], [25.086, 25.745, "ככה כל חודש"], [25.745, 26.741, "נכנסות [ביקורות חדשות],"], [26.741, 27.562, "המרפאה עולה בחיפושים,"], [27.562, 28.417, "ויותר אנשים מתקשרים."], [28.417, 29.383, "ואתם [לא צריכים לעשות כלום]."], [29.383, 30.306, "אני מחבר ומנהל את הכול,"], [30.306, 31.024, "והמערכת עובדת לבד"], [31.024, 31.651, "מאחורי הקלעים."], [31.651, 32.504, "אם זה נשמע לכם רלוונטי,"], [32.504, 33.399, "תענו לי פה [בוואטסאפ],"], [33.399, 34.043, "או [תתקשרו]."], [34.043, 34.981, "נקבע שיחה של [רבע שעה],"], [34.981, 35.64, "שבה אסביר לכם"], [35.64, 36.783, "על איך זה יעבוד אצלכם,"], [36.783, 37.73, "ונענה על כל השאלות שיהיו."]];
+        const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+        const fmt = (s) =>
+          esc(s)
+            .replace(/\[([^\]]+)\]/g, "<b>$1</b>")
+            .replace(/([A-Za-z][A-Za-z ]*[A-Za-z])/g, '<bdi dir="ltr">$1</bdi>');
+        const host = document.getElementById("caps");
+        host.innerHTML = CAPS.map((c, i) => '<div class="cl" id="c' + i + '"><span class="box">' + fmt(c[2]) + "</span></div>").join("");
+
+        function build() {
+          const tl = gsap.timeline({ paused: true });
+          CAPS.forEach((c, i) => {
+            const el = "#c" + i;
+            tl.fromTo(el, { opacity: 0, y: -14, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power2.out" }, c[0]);
+            tl.set(el, { opacity: 0 }, c[1]);
+          });
+          window.__timelines["personal"] = tl;
+          if (typeof window.__hfForceTimelineRebind === "function") window.__hfForceTimelineRebind();
+        }
+        Promise.all([document.fonts.load('800 58px "Assistant"', "אבגד"), document.fonts.load('800 58px "Assistant"', "Press")])
+          .then(() => document.fonts.ready)
+          .then(build, build);
+      })();
+    </script>
+  </body>
+</html>

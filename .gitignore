@@ -18,3 +18,8 @@ google-reviews-vet/out/*.log
 google-reviews-vet/out/draft.mp4
 google-reviews-vet/assets/img/cand/
 google-reviews-vet/assets/img/lock-src.jpg
+google-reviews-dentist/.hyperframes/
+google-reviews-dentist/renders/
+google-reviews-dentist/out/personal-captions.mp4
+google-reviews-dentist/out/work-*/
+google-reviews-dentist/out/.*
