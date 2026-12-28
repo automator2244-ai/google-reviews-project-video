@@ -74,3 +74,11 @@ npx hyperframes@0.8.140 render -q delivery --fps 250/9 -o out/google-reviews-sho
 npx hyperframes@0.8.140 render -c cards/outro.html -q delivery --fps 250/9 -o out/outro.mp4
 ./join.sh        # out/final-shop.mp4
 ```
+
+## גרסת רהיטים (28.12.2026)
+
+בקשת בניה: "רהיטים" במקום "ציוד חורף", לחנויות רהיטים שמוכרות באתר. האריחים: ציוד קמפינג, ציוד לחיילים, משלוחי פרחים, רהיטים (עם אייקון ספה), והחיפוש נעצר על "רהיטים" גם בפתיחה וגם בסצנת התוצאה. כל השאר זהה.
+
+אין קובץ נפרד לגרסה: `./variant-furniture.sh` מעתיק את `index.html` לתיקייה זמנית, מחליף את ארבעת המקומות, מרנדר ומחבר, ושומר את `out/final-shop-furniture.mp4`. `./variant-furniture.sh snapshot` שומר רק פריימים לבדיקה. אם `index.html` משתנה במקומות האלה, הסקריפט נעצר עם שגיאה ולא מייצר סרטון חלקי.
+
+סרטון משותף `shop-furniture-v1`. קישור כללי: https://go.ezpath-ai.com/v/mz9cqhji. קישור אישי: סטודיו נושקה (Studio Nooshka, געש) https://go.ezpath-ai.com/v/axvvevyf.
