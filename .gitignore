@@ -30,3 +30,8 @@ google-reviews-vet-periodic/out/work-*/
 google-reviews-vet-periodic/out/.*
 google-reviews-vet-periodic/out/*.log
 google-reviews-vet-periodic/out/draft.mp4
+google-reviews-shop-demo/.hyperframes/
+google-reviews-shop-demo/renders/
+google-reviews-shop-demo/snapshots/
+google-reviews-shop-demo/out/work-*/
+google-reviews-shop-demo/out/.*
