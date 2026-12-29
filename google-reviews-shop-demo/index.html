@@ -584,8 +584,8 @@
         position: absolute;
         left: 150px;
         right: 150px;
-        top: 300px;
-        padding: 46px 40px 48px;
+        top: 212px;
+        padding: 40px 40px 42px;
         border-radius: 48px;
         background: var(--white);
         color: var(--ink);
@@ -597,8 +597,24 @@
         box-shadow: 0 18px 40px rgba(20, 40, 25, 0.1);
       }
       .pf .logo {
-        width: 150px;
-        height: 150px;
+        width: 116px;
+        height: 116px;
+      }
+      .pf-num {
+        margin-top: 14px;
+        font-family: var(--display);
+        font-size: 138px;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+        direction: ltr;
+      }
+      .pf-lbl {
+        font-size: 42px;
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--ink);
       }
       .pf-name {
         margin-top: 22px;
@@ -616,13 +632,13 @@
       }
       .pf-stars {
         display: flex;
-        gap: 16px;
-        margin-top: 30px;
+        gap: 14px;
+        margin-top: 20px;
         direction: ltr;
       }
       .pf-stars svg {
-        width: 92px;
-        height: 92px;
+        width: 80px;
+        height: 80px;
         fill: var(--star);
         stroke: none;
       }
@@ -1546,7 +1562,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="47.6" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="47.9" data-width="1080" data-height="1920">
       <!-- Persistent background -->
       <div id="bg" data-layout-allow-overflow>
         <div id="bg-dots"></div>
@@ -1612,7 +1628,7 @@
       </section>
 
       <!-- Scenes 3 to 6: one phone, four screens (7.4 to 43.2) -->
-      <section id="sp" class="scene clip" dir="rtl" lang="he" data-start="5.534" data-duration="29.352" data-track-index="1">
+      <section id="sp" class="scene clip" dir="rtl" lang="he" data-start="5.534" data-duration="28.243" data-track-index="1">
         <div id="phone" data-layout-allow-overflow>
           <div class="ph-body"></div>
           <div class="ph-screen" id="ph-screen">
@@ -1749,7 +1765,7 @@
       </section>
 
       <!-- Scene 5: the reminder, as one line of text (no screen with two messages) -->
-      <section id="sr" class="scene clip" dir="rtl" lang="he" data-start="16.306" data-duration="3.644" data-track-index="3">
+      <section id="sr" class="scene clip" dir="rtl" lang="he" data-start="16.248" data-duration="2.602" data-track-index="3">
         <div class="title" id="rem">
           <div class="rem-ic" id="rem-ic"><i class="ic" data-icon="bell"></i></div>
           <div class="title-main"><span id="rm1">ומי שלא ענה</span><span id="rm2">מקבל תזכורת קטנה</span></div>
@@ -1757,12 +1773,14 @@
       </section>
 
       <!-- Scene 7: what the reviews give the shop (43 to 53) -->
-      <section id="sv" class="scene clip" dir="rtl" lang="he" data-start="34.886" data-duration="8.28" data-track-index="2">
+      <section id="sv" class="scene clip" dir="rtl" lang="he" data-start="33.777" data-duration="9.689" data-track-index="2">
         <div class="pf" id="pf">
           <div class="logo" data-logo></div>
           <div class="pf-name">בית הלבנה</div>
           <div class="pf-sub">חנות אונליין</div>
           <div class="pf-stars" id="pf-stars"></div>
+          <div class="pf-num" id="pf-num">30</div>
+          <div class="pf-lbl">ביקורות בגוגל</div>
         </div>
         <div class="vals">
           <div class="val" id="val1"><div class="val-ic"><i class="ic" data-icon="shield-check"></i></div><div class="val-tx">יותר אמינות, לקוחות חדשים רואים שאחרים קנו והיו מרוצים</div></div>
@@ -1772,7 +1790,7 @@
       </section>
 
       <!-- Scene 8: end (53 to 59) -->
-      <section id="s7" class="scene clip" dir="rtl" lang="he" data-start="42.902" data-duration="4.698" data-track-index="3">
+      <section id="s7" class="scene clip" dir="rtl" lang="he" data-start="43.202" data-duration="4.698" data-track-index="3">
         <div class="end" id="end">
           <div class="end-main"><span id="end-l1">הכל עובד מאחורי הקלעים,</span><span id="end-l2">בלי שאתם צריכים לעשות כלום</span></div>
           <div class="end-rule" id="end-rule"></div>
@@ -1787,16 +1805,16 @@
       <div class="cap clip" id="cap3" data-start="6.874" data-duration="3.101" data-track-index="5">
         <div class="cap-inner" dir="rtl" lang="he">היא מקבלת הודעה אישית בוואטסאפ, <span class="hl">בשם שלך ושל החנות</span></div>
       </div>
-      <div class="cap clip" id="cap4" data-start="10.012" data-duration="6.204" data-track-index="5">
+      <div class="cap clip" id="cap4" data-start="10.012" data-duration="6.158" data-track-index="5">
         <div class="cap-inner" dir="rtl" lang="he">לוחצת, ומגיעה ישר <span class="hl">לכתיבת ביקורת בגוגל</span></div>
       </div>
-      <div class="cap clip" id="cap6a" data-start="20.35" data-duration="3.2" data-track-index="5">
+      <div class="cap clip" id="cap6a" data-start="19.25" data-duration="3.2" data-track-index="5">
         <div class="cap-inner" dir="rtl" lang="he">פעם בשבועיים מגיעה אליך למייל <span class="hl">תמונה מוכנה</span></div>
       </div>
-      <div class="cap sm clip" id="cap6b" data-start="23.75" data-duration="5.6" data-track-index="5">
+      <div class="cap sm clip" id="cap6b" data-start="22.65" data-duration="5.6" data-track-index="5">
         <div class="cap-inner" dir="rtl" lang="he">עם הלוגו שלך, כמה ביקורות נוספו, <span class="hl">וביקורת אחת שלקוח כתב</span></div>
       </div>
-      <div class="cap clip" id="cap6c" data-start="29.45" data-duration="4.8" data-track-index="5">
+      <div class="cap clip" id="cap6c" data-start="28.35" data-duration="4.8" data-track-index="5">
         <div class="cap-inner" dir="rtl" lang="he">ונשאר רק להעלות <span class="hl">לאינסטגרם ולפייסבוק</span></div>
       </div>
 
@@ -1821,7 +1839,7 @@
       <div class="ripple" id="rp5"></div>
 
       <!-- Audio. Track 10: music bed. Track 11: message sounds. Track 12: taps. -->
-      <audio id="music" src="assets/audio/music.mp3" data-start="0" data-duration="47.6" data-track-index="10" data-volume="1"></audio>
+      <audio id="music" src="assets/audio/music.mp3" data-start="0" data-duration="47.9" data-track-index="10" data-volume="1"></audio>
       <audio id="sfx-pop-1" src="assets/audio/pop.mp3" data-start="2.56" data-duration="0.72" data-track-index="11" data-volume="0.18"></audio>
       <audio id="sfx-pop-2" src="assets/audio/pop.mp3" data-start="4.47" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
       <audio id="sfx-pop-4" src="assets/audio/pop.mp3" data-start="6.38" data-duration="0.72" data-track-index="11" data-volume="0.22"></audio>
@@ -1830,15 +1848,15 @@
       <audio id="sfx-tap-4" src="assets/audio/click-soft.mp3" data-start="12.41" data-duration="0.37" data-track-index="12" data-volume="0.32"></audio>
       <audio id="sfx-tap-3" src="assets/audio/click-soft.mp3" data-start="14.4" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
       <audio id="sfx-pop-5" src="assets/audio/pop.mp3" data-start="14.72" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
-      <audio id="sfx-pop-6" src="assets/audio/pop.mp3" data-start="16.58" data-duration="0.72" data-track-index="11" data-volume="0.22"></audio>
-      <audio id="sfx-pop-7" src="assets/audio/pop.mp3" data-start="21" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
-      <audio id="sfx-tap-5" src="assets/audio/click-soft.mp3" data-start="22.25" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="sfx-pop-11" src="assets/audio/pop.mp3" data-start="23.55" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
-      <audio id="sfx-pop-12" src="assets/audio/pop.mp3" data-start="29.4" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
-      <audio id="sfx-pop-13" src="assets/audio/pop.mp3" data-start="31.6" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
-      <audio id="sfx-pop-8" src="assets/audio/pop.mp3" data-start="36" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
-      <audio id="sfx-pop-9" src="assets/audio/pop.mp3" data-start="37.8" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
-      <audio id="sfx-pop-10" src="assets/audio/pop.mp3" data-start="39.6" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-6" src="assets/audio/pop.mp3" data-start="16.48" data-duration="0.72" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="sfx-pop-7" src="assets/audio/pop.mp3" data-start="19.9" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
+      <audio id="sfx-tap-5" src="assets/audio/click-soft.mp3" data-start="21.15" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="sfx-pop-11" src="assets/audio/pop.mp3" data-start="22.45" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-12" src="assets/audio/pop.mp3" data-start="28.3" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-13" src="assets/audio/pop.mp3" data-start="30.5" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-8" src="assets/audio/pop.mp3" data-start="36.5" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-9" src="assets/audio/pop.mp3" data-start="38.25" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-10" src="assets/audio/pop.mp3" data-start="40" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
     </div>
 
     <script>
@@ -2144,8 +2162,24 @@
           whoIn("ch6", 53.15, 62.5);
           tl.fromTo("#pf", { opacity: 0, y: 70, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 53.05);
           tl.fromTo("#pf-stars svg", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.2)", stagger: 0.08 }, 53.45);
+          // The review count rises from 30 to 200 (an illustration on the made up shop, with no time frame)
+          const cnt = { v: 30 };
+          const numEl = $("pf-num");
+          tl.to(
+            cnt,
+            {
+              v: 200,
+              duration: 1.6,
+              ease: "power2.inOut",
+              onUpdate: () => {
+                numEl.textContent = String(Math.round(cnt.v));
+              },
+            },
+            54.0,
+          );
+          tl.fromTo("#pf-num", { scale: 1 }, { scale: 1.2, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1 }, 55.58);
           ["#val1", "#val2", "#val3"].forEach((sel, i) => {
-            const t = 54.2 + i * 2.6;
+            const t = 55.9 + i * 2.1;
             tl.fromTo(sel, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, t);
             tl.fromTo(sel + " .val-ic", { scale: 0.4, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, t + 0.1);
           });
@@ -2162,7 +2196,7 @@
           // The scenes above are written on a long clock. The video itself runs on a
           // shorter clock: moves keep close to their speed, and the waits between them are cut.
           // PACE holds pairs of [second on the long clock, second in the video].
-          const PACE = [[0, 0], [1.6, 1.5], [2.75, 2.2], [3.65, 3], [5.1, 3.9], [6.25, 4.9], [7.25, 5.4], [9.6, 7.5], [18.85, 9.3], [20.85, 10.8], [22.3, 12], [23.1, 12.65], [25, 13.95], [26.6, 15.4], [27.45, 15.9], [29, 17.3], [37.45, 19.5], [52.45, 34.5], [54.2, 36], [54.8, 36.55], [56.8, 37.8], [57.4, 38.35], [59.4, 39.6], [60, 40.15], [62.5, 42.55], [65, 44.75], [69, 47.6]];
+          const PACE = [[0, 0], [1.6, 1.5], [2.75, 2.2], [3.65, 3], [5.1, 3.9], [6.25, 4.9], [7.25, 5.4], [9.6, 7.5], [18.85, 9.3], [20.85, 10.8], [22.3, 12], [23.1, 12.65], [25, 13.95], [26.6, 15.4], [27.45, 15.9], [29, 17.1], [37.45, 18.4], [52.45, 33.4], [54, 34.7], [55.9, 36.5], [56.5, 37.05], [58, 38.25], [58.6, 38.8], [60.1, 40], [60.7, 40.55], [62.5, 42.85], [65, 45.05], [69, 47.9]];
           const LONG = PACE[PACE.length - 1][0],
             SHORT = PACE[PACE.length - 1][1];
           function longAt(sec) {
