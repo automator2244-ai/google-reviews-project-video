@@ -383,8 +383,27 @@
         font-weight: 800;
         line-height: 1.18;
       }
-      .title-main #tt2 {
+      .title-main #tt2,
+      .title-main #rm2 {
         color: var(--accent);
+      }
+      .rem-ic {
+        width: 190px;
+        height: 190px;
+        margin-bottom: 60px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 18px 40px rgba(0, 80, 30, 0.22);
+        opacity: 0;
+      }
+      .rem-ic svg {
+        width: 100px;
+        height: 100px;
+        stroke-width: 2.2;
       }
       .title-main span {
         display: block;
@@ -1527,7 +1546,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="50.5" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="47.6" data-width="1080" data-height="1920">
       <!-- Persistent background -->
       <div id="bg" data-layout-allow-overflow>
         <div id="bg-dots"></div>
@@ -1541,7 +1560,7 @@
         <div id="chap" data-layout-allow-overlap>
           <div class="chap-item" id="ch1"><span class="chap-num">01</span><span class="chap-lbl">הזמנה חדשה</span></div>
           <div class="chap-item" id="ch2"><span class="chap-num">02</span><span class="chap-lbl">הטלפון של נועה</span></div>
-          <div class="chap-item" id="ch3"><span class="chap-num">03</span><span class="chap-lbl">הטלפון של דני</span></div>
+          <div class="chap-item" id="ch3"><span class="chap-num">03</span><span class="chap-lbl">תזכורת</span></div>
           <div class="chap-item" id="ch4"><span class="chap-num">04</span><span class="chap-lbl">המייל של בעלת החנות</span></div>
           <div class="chap-item" id="ch5"><span class="chap-num">05</span><span class="chap-lbl">פוסט וסטורי</span></div>
           <div class="chap-item" id="ch6"><span class="chap-num">06</span><span class="chap-lbl">מה זה נותן לחנות</span></div>
@@ -1593,7 +1612,7 @@
       </section>
 
       <!-- Scenes 3 to 6: one phone, four screens (7.4 to 43.2) -->
-      <section id="sp" class="scene clip" dir="rtl" lang="he" data-start="5.534" data-duration="32.252" data-track-index="1">
+      <section id="sp" class="scene clip" dir="rtl" lang="he" data-start="5.534" data-duration="29.352" data-track-index="1">
         <div id="phone" data-layout-allow-overflow>
           <div class="ph-body"></div>
           <div class="ph-screen" id="ph-screen">
@@ -1663,46 +1682,6 @@
               </div>
             </div>
 
-            <!-- Screen 5: Dani did not tap, and gets one reminder -->
-            <div class="scr scr-chat" id="scr-chat2" data-layout-allow-overlap>
-              <div class="status">
-                <span>09:40</span>
-                <span class="sys"><span class="sig"><i style="height: 8px"></i><i style="height: 12px"></i><i style="height: 16px"></i><i style="height: 21px"></i></span><span class="batt"><i></i></span></span>
-              </div>
-              <div class="chat-head">
-                <i class="ic" data-icon="arrow-right"></i>
-                <div class="logo" data-logo></div>
-                <div>
-                  <div class="ch-name">בית הלבנה</div>
-                  <div class="ch-sub">חשבון עסקי</div>
-                </div>
-              </div>
-              <div class="chat-body" id="chat-body2">
-                <div class="chat-scroll" id="chat-scroll2">
-                  <div class="msg-in" id="msgd1">
-                    <div class="bubble">
-                      <p>היי דני, כאן יעל מבית הלבנה.</p>
-                      <p>רציתי להגיד תודה על הקנייה אצלנו. אם יש לך רגע, ביקורת קצרה בגוגל תעזור לנו מאוד, וגם תעזור לעוד אנשים למצוא אותנו.</p>
-                      <div class="meta">10:24</div>
-                    </div>
-                    <div class="cta"><i class="ic" data-icon="external-link"></i><span>לכתיבת ביקורת</span></div>
-                  </div>
-                  <div class="msg-in" id="msgd2">
-                    <div class="bubble">
-                      <p>היי דני, רק תזכורת קטנה. אם יש לך דקה, נשמח אם תוכל לכתוב לנו כמה מילים בגוגל.</p>
-                      <p>אם כבר כתבת, תודה רבה</p>
-                      <div class="meta">09:40</div>
-                    </div>
-                    <div class="cta" id="cta2"><i class="ic" data-icon="external-link"></i><span>לכתיבת ביקורת</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="chat-input">
-                <div class="ci-field">הודעה</div>
-                <div class="ci-mic"><i class="ic" data-icon="mic"></i></div>
-              </div>
-            </div>
-
             <!-- Screen 6: the inbox of the shop owner, and the mail that opens -->
             <div class="scr" id="scr-mail" data-layout-allow-overlap>
               <div class="status">
@@ -1769,8 +1748,16 @@
         </div>
       </section>
 
+      <!-- Scene 5: the reminder, as one line of text (no screen with two messages) -->
+      <section id="sr" class="scene clip" dir="rtl" lang="he" data-start="16.306" data-duration="3.644" data-track-index="3">
+        <div class="title" id="rem">
+          <div class="rem-ic" id="rem-ic"><i class="ic" data-icon="bell"></i></div>
+          <div class="title-main"><span id="rm1">ומי שלא ענה</span><span id="rm2">מקבל תזכורת קטנה</span></div>
+        </div>
+      </section>
+
       <!-- Scene 7: what the reviews give the shop (43 to 53) -->
-      <section id="sv" class="scene clip" dir="rtl" lang="he" data-start="37.786" data-duration="8.28" data-track-index="2">
+      <section id="sv" class="scene clip" dir="rtl" lang="he" data-start="34.886" data-duration="8.28" data-track-index="2">
         <div class="pf" id="pf">
           <div class="logo" data-logo></div>
           <div class="pf-name">בית הלבנה</div>
@@ -1785,7 +1772,7 @@
       </section>
 
       <!-- Scene 8: end (53 to 59) -->
-      <section id="s7" class="scene clip" dir="rtl" lang="he" data-start="45.802" data-duration="4.698" data-track-index="3">
+      <section id="s7" class="scene clip" dir="rtl" lang="he" data-start="42.902" data-duration="4.698" data-track-index="3">
         <div class="end" id="end">
           <div class="end-main"><span id="end-l1">הכל עובד מאחורי הקלעים,</span><span id="end-l2">בלי שאתם צריכים לעשות כלום</span></div>
           <div class="end-rule" id="end-rule"></div>
@@ -1800,19 +1787,16 @@
       <div class="cap clip" id="cap3" data-start="6.874" data-duration="3.101" data-track-index="5">
         <div class="cap-inner" dir="rtl" lang="he">היא מקבלת הודעה אישית בוואטסאפ, <span class="hl">בשם שלך ושל החנות</span></div>
       </div>
-      <div class="cap clip" id="cap4" data-start="10.012" data-duration="6.193" data-track-index="5">
+      <div class="cap clip" id="cap4" data-start="10.012" data-duration="6.204" data-track-index="5">
         <div class="cap-inner" dir="rtl" lang="he">לוחצת, ומגיעה ישר <span class="hl">לכתיבת ביקורת בגוגל</span></div>
       </div>
-      <div class="cap clip" id="cap5" data-start="16.903" data-duration="5.847" data-track-index="5">
-        <div class="cap-inner" dir="rtl" lang="he">מי שלא לחץ מקבל <span class="hl">תזכורת אחת, ולא יותר</span></div>
-      </div>
-      <div class="cap clip" id="cap6a" data-start="23.25" data-duration="3.2" data-track-index="5">
+      <div class="cap clip" id="cap6a" data-start="20.35" data-duration="3.2" data-track-index="5">
         <div class="cap-inner" dir="rtl" lang="he">פעם בשבועיים מגיעה אליך למייל <span class="hl">תמונה מוכנה</span></div>
       </div>
-      <div class="cap sm clip" id="cap6b" data-start="26.65" data-duration="5.6" data-track-index="5">
+      <div class="cap sm clip" id="cap6b" data-start="23.75" data-duration="5.6" data-track-index="5">
         <div class="cap-inner" dir="rtl" lang="he">עם הלוגו שלך, כמה ביקורות נוספו, <span class="hl">וביקורת אחת שלקוח כתב</span></div>
       </div>
-      <div class="cap clip" id="cap6c" data-start="32.35" data-duration="4.8" data-track-index="5">
+      <div class="cap clip" id="cap6c" data-start="29.45" data-duration="4.8" data-track-index="5">
         <div class="cap-inner" dir="rtl" lang="he">ונשאר רק להעלות <span class="hl">לאינסטגרם ולפייסבוק</span></div>
       </div>
 
@@ -1837,7 +1821,7 @@
       <div class="ripple" id="rp5"></div>
 
       <!-- Audio. Track 10: music bed. Track 11: message sounds. Track 12: taps. -->
-      <audio id="music" src="assets/audio/music.mp3" data-start="0" data-duration="50.5" data-track-index="10" data-volume="1"></audio>
+      <audio id="music" src="assets/audio/music.mp3" data-start="0" data-duration="47.6" data-track-index="10" data-volume="1"></audio>
       <audio id="sfx-pop-1" src="assets/audio/pop.mp3" data-start="2.56" data-duration="0.72" data-track-index="11" data-volume="0.18"></audio>
       <audio id="sfx-pop-2" src="assets/audio/pop.mp3" data-start="4.47" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
       <audio id="sfx-pop-4" src="assets/audio/pop.mp3" data-start="6.38" data-duration="0.72" data-track-index="11" data-volume="0.22"></audio>
@@ -1846,15 +1830,15 @@
       <audio id="sfx-tap-4" src="assets/audio/click-soft.mp3" data-start="12.41" data-duration="0.37" data-track-index="12" data-volume="0.32"></audio>
       <audio id="sfx-tap-3" src="assets/audio/click-soft.mp3" data-start="14.4" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
       <audio id="sfx-pop-5" src="assets/audio/pop.mp3" data-start="14.72" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
-      <audio id="sfx-pop-6" src="assets/audio/pop.mp3" data-start="18.79" data-duration="0.72" data-track-index="11" data-volume="0.22"></audio>
-      <audio id="sfx-pop-7" src="assets/audio/pop.mp3" data-start="23.9" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
-      <audio id="sfx-tap-5" src="assets/audio/click-soft.mp3" data-start="25.15" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="sfx-pop-11" src="assets/audio/pop.mp3" data-start="26.45" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
-      <audio id="sfx-pop-12" src="assets/audio/pop.mp3" data-start="32.3" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
-      <audio id="sfx-pop-13" src="assets/audio/pop.mp3" data-start="34.5" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
-      <audio id="sfx-pop-8" src="assets/audio/pop.mp3" data-start="38.9" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
-      <audio id="sfx-pop-9" src="assets/audio/pop.mp3" data-start="40.7" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
-      <audio id="sfx-pop-10" src="assets/audio/pop.mp3" data-start="42.5" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-6" src="assets/audio/pop.mp3" data-start="16.58" data-duration="0.72" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="sfx-pop-7" src="assets/audio/pop.mp3" data-start="21" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
+      <audio id="sfx-tap-5" src="assets/audio/click-soft.mp3" data-start="22.25" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="sfx-pop-11" src="assets/audio/pop.mp3" data-start="23.55" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-12" src="assets/audio/pop.mp3" data-start="29.4" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-13" src="assets/audio/pop.mp3" data-start="31.6" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-8" src="assets/audio/pop.mp3" data-start="36" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-9" src="assets/audio/pop.mp3" data-start="37.8" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-10" src="assets/audio/pop.mp3" data-start="39.6" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
     </div>
 
     <script>
@@ -1883,6 +1867,7 @@
           send: '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
           bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
           ellipsis: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+          bell: '<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',
         };
         const svg = (name, cls) =>
           '<svg viewBox="0 0 24 24" class="i' + (cls ? " " + cls : "") + '" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + "</svg>";
@@ -1971,7 +1956,6 @@
           // The finger taps beside the label, so the word on the button stays readable
           const CTA_DX = 205,
             POST_DX = 150;
-          const overflow2 = Math.max(0, $("chat-scroll2").offsetHeight - $("chat-body2").offsetHeight);
 
           const fingerTo = (p, dx, dy) => ({ x: p.cx - TIP_X + (dx || 0), y: p.cy - TIP_Y + (dy || 0) });
           function tap(t, rippleId, p, dx, dy) {
@@ -2092,19 +2076,25 @@
           tl.fromTo("#done-stars svg", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", stagger: 0.06 }, 26.25);
           tl.to("#finger", { x: "+=300", y: "+=160", opacity: 0, duration: 0.55, ease: "power2.in" }, 25.9);
 
-          // ---------------- Scene 5 (28 to 38): one reminder ----------------
-          swapPhone(27.5, "#scr-review, #rv-done", "#scr-chat2");
-          whoIn("ch3", 28.45, 37.5);
-          capIn("cap5", 28.9, 37.45);
-          // a short pause, the first message fades back, and the reminder comes in
-          tl.to("#msgd1", { opacity: 0.55, duration: 0.6, ease: "power1.inOut" }, 30.7);
-          if (overflow2 > 0) tl.to("#chat-scroll2", { y: -overflow2, duration: 0.6, ease: "power2.inOut" }, 31.2);
-          pop("#msgd2 .bubble", 31.6, { from: 0.82, d: 0.45 });
-          tl.fromTo("#cta2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 31.95);
+          // ---------------- Scene 5 (27.5 to 38): the reminder, as one line of text ----------------
+          tl.to("#phone", { x: -1150, rotation: -3, duration: 0.5, ease: "power2.in" }, 27.5);
+          tl.set("#scr-review, #rv-done", { visibility: "hidden" }, 28.02);
+          tl.set("#scr-mail", { visibility: "visible" }, 28.02);
+          whoIn("ch3", 28.2, 37.3);
+          tl.fromTo("#rem-ic", { opacity: 0, scale: 0.4, rotation: -18 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 28.1);
+          tl.to("#rem-ic", { rotation: 14, duration: 0.11, ease: "sine.inOut", repeat: 5, yoyo: true }, 28.65);
+          tl.fromTo("#rm1", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 28.2);
+          tl.fromTo("#rm2", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 28.45);
+          tl.to("#rem", { opacity: 0, y: -40, duration: 0.35, ease: "power2.in" }, 37.2);
 
           // ---------------- Scene 6 (37.5 to 52.5, at the speed it is written): the ready made picture ----------------
           // a. the mail comes in, and the finger opens it
-          swapPhone(37.5, "#scr-chat2", "#scr-mail");
+          tl.fromTo(
+            "#phone",
+            { x: 1150, rotation: 3 },
+            { x: 0, rotation: 0, duration: 0.7, ease: "power3.out", immediateRender: false },
+            37.6,
+          );
           whoIn("ch4", 38.4, 46.95);
           capIn("cap6a", 38.5, 41.3);
           tl.fromTo(".ml-row.old", { y: -ROW_H }, { y: 0, duration: 0.45, ease: "power3.out" }, 38.9);
@@ -2172,7 +2162,7 @@
           // The scenes above are written on a long clock. The video itself runs on a
           // shorter clock: moves keep close to their speed, and the waits between them are cut.
           // PACE holds pairs of [second on the long clock, second in the video].
-          const PACE = [[0, 0], [1.6, 1.5], [2.75, 2.2], [3.65, 3], [5.1, 3.9], [6.25, 4.9], [7.25, 5.4], [9.6, 7.5], [18.85, 9.3], [20.85, 10.8], [22.3, 12], [23.1, 12.65], [25, 13.95], [26.6, 15.4], [27.45, 15.9], [29.4, 17.6], [30.7, 18], [32.3, 19.4], [37.45, 22.4], [52.45, 37.4], [54.2, 38.9], [54.8, 39.45], [56.8, 40.7], [57.4, 41.25], [59.4, 42.5], [60, 43.05], [62.5, 45.45], [65, 47.65], [69, 50.5]];
+          const PACE = [[0, 0], [1.6, 1.5], [2.75, 2.2], [3.65, 3], [5.1, 3.9], [6.25, 4.9], [7.25, 5.4], [9.6, 7.5], [18.85, 9.3], [20.85, 10.8], [22.3, 12], [23.1, 12.65], [25, 13.95], [26.6, 15.4], [27.45, 15.9], [29, 17.3], [37.45, 19.5], [52.45, 34.5], [54.2, 36], [54.8, 36.55], [56.8, 37.8], [57.4, 38.35], [59.4, 39.6], [60, 40.15], [62.5, 42.55], [65, 44.75], [69, 47.6]];
           const LONG = PACE[PACE.length - 1][0],
             SHORT = PACE[PACE.length - 1][1];
           function longAt(sec) {
