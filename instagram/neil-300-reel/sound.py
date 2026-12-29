@@ -1,4 +1,4 @@
-"""Sound: cleans and levels both voices, adds four small effects and an original 111 BPM track whose hits land on the cuts.
+"""Sound: cleans and levels both voices, adds five small effects and an original 111 BPM track whose hits land on the cuts.
 usage: sound.py ME.mp4 NEIL.mp4 -> work/mix.wav, work/nomusic.wav.   If music.mp3 is in this folder it replaces the original track."""
 import sys, json, subprocess, os
 import numpy as np, soundfile as sf
@@ -30,6 +30,8 @@ def at(dst, t, y, g=1.):
 fx = np.zeros(N); L = int(.36*SR); t = np.arange(L)/L; nz = rng.standard_normal(L); w = (bp(nz,250,1300)*(1-t) + bp(nz,1300,6500)*t*.9)*np.sin(np.pi*t**1.2)**2; at(fx, CUT/SR - .19, w/abs(w).max(), .22)
 def pop(f0): t = sec(.09); return np.sin(2*np.pi*(f0*t + f0*.9*(1-np.exp(-t*60))/60))*np.exp(-t*48)*np.minimum(1, t/.002)
 for fr, h in ((P["cards"]["a_in"], 430), (P["cards"]["b_in"], 520), (P["date"]["in"], 470)): at(fx, fr/FPS, pop(h), .13)
+ff("-i",f"{HERE}/../../google-reviews-general/assets/audio/click-soft.mp3","-ac","1","-ar",str(SR),f"{WK}/_c.wav"); ck = sf.read(f"{WK}/_c.wav")[0]
+at(fx, T/FPS + P["end_card"]["tap"] - P["end_card"]["skip"], ck/abs(ck).max(), .13)      # the finger taps the button
 # music
 mu = np.zeros((N + 3*SR, 2)); hits = np.zeros((N + 3*SR, 2)); b = P["beat"]; c, e = CUT/SR, END/SR
 if os.path.exists(f"{HERE}/music.mp3"):
@@ -51,7 +53,7 @@ else:
     beats = int(N/SR/b) + 1; duck = np.ones(len(mu))
     for k in range(beats):
         t0 = k*b; intro, fin = t0 < c - .01, t0 >= e - .01; bar = ((k-5) % 104)//4 % 4 if not intro else 0; root, ch = prog[bar]; q = (k-5) % 4
-        if k*b >= e + 3.2*1.0 + b: break
+        if t0 > N/SR - .75: break
         if not (intro and k in (4,)): put(mu, t0, kick(), 0, .95)
         i = int(t0*SR); r = sec(.30); duck[i:i+len(r)] = np.minimum(duck[i:i+len(r)], .30 + .70*np.minimum(1, r/.26))
         if q in (1, 3) and not intro: put(mu, t0, clap(), 0, .55 if fin else .40)

@@ -9,7 +9,7 @@
     { "id": "C", "src": "me", "audio_in": 3.690, "frames": 17 },
     { "id": "N", "src": "neil", "audio_in": 3.240, "frames": 340 }
   ],
-  "end_frames": 120,
+  "end_frames": 180,
   "beat": 0.54,
   "whip": [79, 86],
   "focus": [93, 121],
@@ -31,5 +31,6 @@
     { "from": 329, "to": 389, "who": "neil", "lines": ["מעלה שאלה שאף אחד", "*לא יודע לענות* עליה"] },
     { "from": 389, "to": 421, "who": "neil", "lines": ["המקום הזה בכלל", "*עוד פעיל?*"] }
   ],
-  "end": { "title": ["ממתי הביקורת", "האחרונה שלכם?"], "body": "אני עוזר לעסקים לקבל ביקורות בגוגל באופן קבוע.", "button": "כתבו לי \"ביקורות\" בהודעה", "footer": ["בניה", "@ez.path.ai", "ezpath-ai.com"] }
+  "end_card": { "comment": "the same end card as all the other videos (google-reviews-general/cards/outro.html)", "skip": 0.15, "tap": 3.05 }
 }
+

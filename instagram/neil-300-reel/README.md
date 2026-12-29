@@ -1,11 +1,12 @@
 # ריל: "5 כוכבים בגוגל? זה לא מספיק" (ניל פאטל)
 
-18 שניות: בניה פותח, ניל פאטל מוכיח, מסך סיום. בונים הכול בפקודה אחת:
+20 שניות: בניה פותח, ניל פאטל מוכיח, כרטיס הסיום הקבוע. בונים הכול בפקודה אחת:
 `PY=/path/to/python ./build.sh 1000585641.mp4 1000585673.mp4 face_landmarker.task`. התוצאה ב-`out/`. קובצי וידאו ואודיו לא נשמרים ב-git.
 
 - `plan.json`: נקודות החיתוך, הכתוביות, הכרטיסים והזומים.
 - `track.py`: ארבע הפינות של הסרטון על מסך המחשב. `face.py`: מעקב פנים. `picture.py`, `look.py`: חיתוך, יישור, זום, צבע ומעבר. `overlay.html`, `overlay.js`: הטקסט. `sound.py`: ניקוי קול, אפקטים ומוזיקה. `mux.sh`: חיבור. `cover.js`: השער.
-- `brand/`: עותק של `instagram/brand` מהענף `claude/relaxed-ptolemy-rsyxdx`.
+- `end/`, `end.js`: כרטיס הסיום של כל הסרטונים, עותק של `google-reviews-general/cards/outro.html` (בניה, 29.12: מסך הסיום הירוק הכהה נראה לא מקצועי, משתמשים בסיום של הסרטונים האחרים).
+- `brand/`: פונט וצבעים, עותק של `instagram/brand` מהענף `claude/relaxed-ptolemy-rsyxdx`.
 - מודל הפנים (MediaPipe): https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
 
 ## מוזיקה
