@@ -6,39 +6,69 @@
     <title>הדגמה לחנות אונליין: בקשת ביקורת בגוגל, צעד אחר צעד</title>
     <script src="assets/vendor/gsap.min.js"></script>
     <style>
-      /* Heebo, local copy (SIL OFL 1.1). Two subsets of the same variable font. */
+      /* Brand fonts from the EZ.Path.AI site, local copies (SIL OFL 1.1). */
       @font-face {
-        font-family: "Heebo";
-        src: url("assets/fonts/heebo-hebrew.woff2") format("woff2");
-        font-weight: 100 900;
-        font-style: normal;
+        font-family: "Frank Ruhl Libre";
+        src: url("assets/fonts/frank-ruhl-libre-hebrew.woff2") format("woff2");
+        font-weight: 300 900;
         font-display: block;
         unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
       }
       @font-face {
-        font-family: "Heebo";
-        src: url("assets/fonts/heebo-latin.woff2") format("woff2");
-        font-weight: 100 900;
-        font-style: normal;
+        font-family: "Frank Ruhl Libre";
+        src: url("assets/fonts/frank-ruhl-libre-latin.woff2") format("woff2");
+        font-weight: 300 900;
         font-display: block;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
-          U+FEFF, U+FFFD;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+          U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Assistant";
+        src: url("assets/fonts/assistant-hebrew.woff2") format("woff2");
+        font-weight: 200 800;
+        font-display: block;
+        unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+      }
+      @font-face {
+        font-family: "Assistant";
+        src: url("assets/fonts/assistant-latin.woff2") format("woff2");
+        font-weight: 200 800;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+          U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+        font-weight: 400 700;
+        font-display: block;
       }
 
+      /* EZ.Path.AI tokens (hue 150), the same ones as in the vet videos */
       :root {
-        --navy: #0b2a4a;
-        --navy-soft: #123a63;
-        --teal: #12b5a6;
-        --teal-dark: #0b7f75;
-        --teal-pale: #d8f3ef;
+        --paper: #f4f8f5;
+        --paper-2: #e8efe9;
+        --paper-3: #dbe4dc;
+        --rule: #ccd3cd;
+        --accent: #007329;
+        --accent-deep: #004c1a;
+        --accent-soft: #d0eed5;
+        --card: #fdfefd;
+        --link: #0b62c4;
+        --display: "Frank Ruhl Libre", serif;
+        --body: "Assistant", sans-serif;
+        --navy: #141a15;
+        --navy-soft: #7a5cc4;
+        --teal: #007329;
+        --teal-dark: #007329;
+        --teal-pale: #d0eed5;
         --white: #ffffff;
-        --gray: #f2f5f8;
-        --gray-line: #d7dee6;
-        --muted: #5b6878;
-        --ink: #14202b;
-        --star: #ffb400;
-        --chat-bg: #e8edf2;
+        --gray: #e8efe9;
+        --gray-line: #ccd3cd;
+        --muted: #4e544f;
+        --ink: #141a15;
+        --star: #f2a900;
+        --chat-bg: #e9ede6;
       }
 
       * {
@@ -52,16 +82,16 @@
         width: 1080px;
         height: 1920px;
         overflow: hidden;
-        background: var(--navy);
+        background: var(--paper);
       }
       #root {
         position: relative;
         width: 100%;
         height: 100%;
         overflow: hidden;
-        background: var(--navy);
-        font-family: "Heebo", sans-serif;
-        color: var(--white);
+        background: var(--paper);
+        font-family: var(--body);
+        color: var(--ink);
         -webkit-font-smoothing: antialiased;
       }
       bdi {
@@ -82,23 +112,32 @@
         inset: 0;
         overflow: hidden;
       }
+      #bg-dots {
+        position: absolute;
+        left: -120px;
+        top: -120px;
+        width: 1320px;
+        height: 2160px;
+        background-image: radial-gradient(circle, rgba(20, 26, 21, 0.13) 2.2px, rgba(20, 26, 21, 0) 2.8px);
+        background-size: 40px 40px;
+      }
       .glow {
         position: absolute;
         border-radius: 50%;
       }
       #glow-a {
-        width: 1500px;
-        height: 1500px;
-        left: -520px;
-        top: -640px;
-        background: radial-gradient(circle, rgba(18, 181, 166, 0.24) 0%, rgba(18, 181, 166, 0) 62%);
+        width: 1300px;
+        height: 1300px;
+        left: -560px;
+        top: -560px;
+        background: radial-gradient(circle, rgba(0, 115, 41, 0.17) 0%, rgba(0, 115, 41, 0) 62%);
       }
       #glow-b {
         width: 1400px;
         height: 1400px;
-        left: 260px;
-        top: 1050px;
-        background: radial-gradient(circle, rgba(42, 104, 168, 0.32) 0%, rgba(42, 104, 168, 0) 64%);
+        left: 300px;
+        top: 1000px;
+        background: radial-gradient(circle, rgba(0, 115, 41, 0.14) 0%, rgba(0, 115, 41, 0) 64%);
       }
       .scene {
         position: absolute;
@@ -106,13 +145,85 @@
         direction: rtl;
       }
 
+      /* ---------- Top bar: wordmark, whose screen it is, progress ---------- */
+      #topbar {
+        position: absolute;
+        left: 108px;
+        right: 108px;
+        top: 74px;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        direction: rtl;
+        z-index: 30;
+      }
+      .wordmark {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--ink);
+        direction: ltr;
+        letter-spacing: -0.5px;
+      }
+      .wordmark b {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      #chap {
+        position: relative;
+        width: 480px;
+        height: 56px;
+      }
+      .chap-item {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        direction: ltr;
+        opacity: 0;
+      }
+      .chap-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .chap-lbl {
+        font-family: var(--body);
+        font-size: 30px;
+        font-weight: 600;
+        color: var(--muted);
+        direction: rtl;
+      }
+      #prog {
+        position: absolute;
+        left: 108px;
+        right: 108px;
+        top: 148px;
+        height: 5px;
+        border-radius: 3px;
+        background: var(--paper-3);
+        overflow: hidden;
+        z-index: 30;
+      }
+      #prog-fill {
+        width: 100%;
+        height: 100%;
+        background: var(--accent);
+        transform-origin: 100% 50%;
+      }
+
       /* ---------- Captions ---------- */
       .cap {
         position: absolute;
-        left: 54px;
-        right: 54px;
-        top: 1508px;
-        height: 300px;
+        left: 60px;
+        right: 60px;
+        top: 1530px;
+        height: 280px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -121,48 +232,37 @@
       .cap-inner {
         display: block;
         width: 100%;
-        font-size: 66px;
+        font-family: var(--display);
+        font-size: 70px;
         font-weight: 800;
-        line-height: 1.26;
+        line-height: 1.2;
         text-align: center;
-        letter-spacing: -0.5px;
         text-wrap: balance;
+        color: var(--ink);
         opacity: 0;
       }
-
-      /* ---------- Whose screen it is ---------- */
-      .who {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 38px;
-        display: flex;
-        justify-content: center;
-        opacity: 0;
+      .hl {
+        display: inline-block;
+        color: var(--accent);
       }
-      .who-in {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        height: 64px;
-        padding: 0 28px 0 30px;
-        border-radius: 32px;
-        background: rgba(255, 255, 255, 0.1);
-        font-size: 30px;
-        font-weight: 700;
+      .cap .hl {
+        background-image: linear-gradient(#d0eed5, #d0eed5);
+        background-repeat: no-repeat;
+        background-position: right 0 bottom 8px;
+        background-size: 0% 28px;
+        padding: 0 8px;
       }
-      .who-in svg {
-        width: 30px;
-        height: 30px;
-        color: var(--teal);
-        stroke-width: 2.4;
+      .card {
+        background: var(--card);
+        border: 3px solid var(--rule);
+        box-shadow: 0 18px 40px rgba(20, 40, 25, 0.1);
       }
 
       /* ---------- Phone ---------- */
       #phone {
         position: absolute;
         left: 170px;
-        top: 128px;
+        top: 174px;
         width: 740px;
         height: 1340px;
       }
@@ -170,10 +270,10 @@
         position: absolute;
         inset: 0;
         border-radius: 100px;
-        background: #0d1520;
+        background: #101712;
         box-shadow:
-          0 50px 110px rgba(0, 6, 14, 0.55),
-          inset 0 0 0 4px #2b3747;
+          0 50px 100px rgba(10, 30, 15, 0.32),
+          inset 0 0 0 4px #2e3a31;
       }
       .ph-screen {
         position: absolute;
@@ -193,7 +293,7 @@
         height: 54px;
         margin-left: -100px;
         border-radius: 27px;
-        background: #04070b;
+        background: #040705;
         z-index: 40;
       }
       .scr {
@@ -204,7 +304,9 @@
       /* Screens that are not on show are hidden, not only covered. The timeline turns them on. */
       #scr-review,
       #scr-chat2,
-      #scr-mail {
+      #scr-mail,
+      #scr-feed,
+      #scr-story {
         visibility: hidden;
       }
       .status {
@@ -276,10 +378,13 @@
         text-align: center;
       }
       .title-main {
-        font-size: 88px;
+        font-family: var(--display);
+        font-size: 96px;
         font-weight: 800;
-        line-height: 1.25;
-        letter-spacing: -0.5px;
+        line-height: 1.18;
+      }
+      .title-main #tt2 {
+        color: var(--accent);
       }
       .title-main span {
         display: block;
@@ -308,7 +413,8 @@
         border-radius: 48px;
         background: var(--white);
         color: var(--ink);
-        box-shadow: 0 40px 90px rgba(0, 6, 14, 0.45);
+        border: 3px solid var(--rule);
+        box-shadow: 0 18px 40px rgba(20, 40, 25, 0.1);
         transform-origin: 50% 55%;
       }
       .oc-head {
@@ -323,7 +429,8 @@
         height: 104px;
       }
       .oc-title {
-        font-size: 60px;
+        font-family: var(--display);
+        font-size: 64px;
         font-weight: 800;
         line-height: 1.15;
         color: var(--navy);
@@ -420,12 +527,13 @@
         position: absolute;
         inset: 0;
         border-radius: 50%;
-        background: var(--white);
-        color: var(--navy);
+        background: var(--card);
+        color: var(--accent-deep);
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 40px 90px rgba(0, 6, 14, 0.45);
+        border: 3px solid var(--rule);
+        box-shadow: 0 18px 40px rgba(20, 40, 25, 0.1);
       }
       .pkg-box svg {
         width: 270px;
@@ -441,7 +549,7 @@
         border-radius: 50%;
         background: var(--teal);
         color: var(--white);
-        border: 10px solid var(--navy);
+        border: 10px solid var(--paper);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -457,7 +565,7 @@
         position: absolute;
         left: 150px;
         right: 150px;
-        top: 270px;
+        top: 300px;
         padding: 46px 40px 48px;
         border-radius: 48px;
         background: var(--white);
@@ -466,7 +574,8 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
-        box-shadow: 0 40px 90px rgba(0, 6, 14, 0.45);
+        border: 3px solid var(--rule);
+        box-shadow: 0 18px 40px rgba(20, 40, 25, 0.1);
       }
       .pf .logo {
         width: 150px;
@@ -474,7 +583,8 @@
       }
       .pf-name {
         margin-top: 22px;
-        font-size: 64px;
+        font-family: var(--display);
+        font-size: 70px;
         font-weight: 800;
         line-height: 1.15;
         color: var(--navy);
@@ -501,7 +611,7 @@
         position: absolute;
         left: 60px;
         right: 60px;
-        top: 880px;
+        top: 930px;
         display: flex;
         flex-direction: column;
         gap: 34px;
@@ -512,8 +622,10 @@
         gap: 30px;
         min-height: 216px;
         padding: 30px 34px;
-        border-radius: 40px;
-        background: rgba(255, 255, 255, 0.08);
+        border-radius: 44px;
+        background: var(--card);
+        border: 3px solid var(--rule);
+        box-shadow: 0 18px 40px rgba(20, 40, 25, 0.1);
         opacity: 0;
       }
       .val-ic {
@@ -534,9 +646,10 @@
       }
       .val-tx {
         flex: 1;
-        font-size: 50px;
+        font-family: var(--display);
+        font-size: 52px;
         font-weight: 700;
-        line-height: 1.26;
+        line-height: 1.16;
         text-wrap: balance;
       }
 
@@ -553,7 +666,7 @@
       }
       .scr-chat .status {
         color: var(--white);
-        background: var(--teal-dark);
+        background: var(--accent-deep);
       }
       .chat-head {
         position: absolute;
@@ -565,7 +678,7 @@
         align-items: center;
         gap: 18px;
         padding: 0 28px 10px;
-        background: var(--teal-dark);
+        background: var(--accent-deep);
         color: var(--white);
         z-index: 3;
       }
@@ -598,7 +711,7 @@
         bottom: 108px;
         overflow: hidden;
         background-color: var(--chat-bg);
-        background-image: radial-gradient(circle, rgba(11, 42, 74, 0.05) 2px, rgba(11, 42, 74, 0) 2.6px);
+        background-image: radial-gradient(circle, rgba(20, 60, 30, 0.06) 2px, rgba(20, 60, 30, 0) 2.6px);
         background-size: 34px 34px;
       }
       .chat-scroll {
@@ -643,7 +756,7 @@
       .meta {
         margin-top: 2px;
         font-size: 22px;
-        color: #56626e;
+        color: #5d655f;
         direction: ltr;
         text-align: left;
       }
@@ -658,7 +771,7 @@
         border-radius: 20px;
         background: var(--white);
         box-shadow: 0 2px 2px rgba(0, 0, 0, 0.08);
-        color: var(--teal-dark);
+        color: var(--link);
         font-size: 35px;
         font-weight: 700;
       }
@@ -688,7 +801,7 @@
         align-items: center;
         padding: 0 30px;
         font-size: 28px;
-        color: #6f7b88;
+        color: #767c77;
       }
       .ci-mic {
         width: 72px;
@@ -936,11 +1049,86 @@
         margin-inline-start: auto;
         color: var(--muted);
       }
+      .ml-list {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 196px;
+        bottom: 0;
+      }
+      .ml-row {
+        height: 156px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 0 30px;
+        border-bottom: 2px solid var(--gray);
+        background: var(--white);
+      }
+      .ml-row.old .ml-av {
+        background: var(--paper-3);
+      }
+      .ml-rtx {
+        flex: 1;
+        min-width: 0;
+      }
+      .ml-rname {
+        font-size: 31px;
+        font-weight: 800;
+      }
+      .ml-rsubj {
+        margin-top: 2px;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.22;
+      }
+      .ml-rtime {
+        flex: none;
+        align-self: flex-start;
+        margin-top: 30px;
+        font-size: 24px;
+        color: var(--muted);
+      }
+      .ml-dot {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--link);
+      }
+      .sk {
+        height: 20px;
+        border-radius: 10px;
+        background: var(--paper-3);
+      }
+      .sk.w1 {
+        width: 42%;
+      }
+      .sk.w2 {
+        width: 80%;
+        margin-top: 18px;
+        background: var(--paper-2);
+      }
+      .sk.w3 {
+        width: 60%;
+        margin-top: 14px;
+        background: var(--paper-2);
+      }
+      #ml-open {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 196px;
+        bottom: 0;
+        background: var(--white);
+        visibility: hidden;
+      }
       .ml-body {
         position: absolute;
         left: 36px;
         right: 36px;
-        top: 222px;
+        top: 26px;
       }
       .ml-subj {
         font-size: 41px;
@@ -959,7 +1147,7 @@
         height: 78px;
         flex: none;
         border-radius: 50%;
-        background: var(--navy);
+        background: var(--accent-deep);
         color: var(--white);
         font-size: 38px;
         font-weight: 700;
@@ -980,61 +1168,13 @@
         font-size: 25px;
         color: var(--muted);
       }
-      .post {
-        position: relative;
+      /* the slot the picture sits in while it is inside the mail */
+      #ml-ph {
         margin-top: 30px;
         width: 632px;
         height: 632px;
-        border-radius: 34px;
-        overflow: hidden;
-        background: radial-gradient(circle at 78% 12%, #1c5687 0%, #0f3359 42%, #0b2a4a 78%);
-        color: var(--white);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 18px 40px rgba(11, 42, 74, 0.26);
-        transform-origin: 50% 40%;
-      }
-      .post::after {
-        content: "";
-        position: absolute;
-        left: -140px;
-        bottom: -160px;
-        width: 420px;
-        height: 420px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(18, 181, 166, 0.34) 0%, rgba(18, 181, 166, 0) 66%);
-      }
-      .post .logo {
-        width: 132px;
-        height: 132px;
-        border-radius: 50%;
-        box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.92);
-      }
-      .post-name {
-        margin-top: 24px;
-        font-size: 46px;
-        font-weight: 800;
-      }
-      .post-stars {
-        display: flex;
-        gap: 14px;
-        margin-top: 40px;
-        direction: ltr;
-      }
-      .post-stars svg {
-        width: 78px;
-        height: 78px;
-        fill: var(--star);
-        stroke: none;
-      }
-      .post-txt {
-        position: relative;
-        z-index: 1;
-        margin-top: 36px;
-        font-size: 47px;
-        font-weight: 800;
+        border-radius: 33px;
+        background: var(--paper-2);
       }
       .ml-dl {
         margin-top: 28px;
@@ -1055,6 +1195,252 @@
         stroke-width: 2.6;
       }
 
+      /* ---------- The ready made picture (one element, moved between its places) ---------- */
+      #pic {
+        position: absolute;
+        left: 80px;
+        top: 370px;
+        width: 920px;
+        height: 920px;
+        box-sizing: border-box;
+        padding: 58px 56px 56px;
+        border-radius: 48px;
+        overflow: hidden;
+        background: radial-gradient(circle at 78% 10%, #17873f 0%, #075f25 44%, #004c1a 80%);
+        color: var(--white);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        direction: rtl;
+        box-shadow: 0 26px 60px rgba(0, 60, 20, 0.3);
+        visibility: hidden;
+        z-index: 45;
+      }
+      .pic-head {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+      }
+      .pic-head .logo {
+        width: 124px;
+        height: 124px;
+        border-radius: 50%;
+        box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.94);
+      }
+      .pic-name {
+        font-family: var(--display);
+        font-size: 92px;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      .pic-stars {
+        display: flex;
+        gap: 16px;
+        direction: ltr;
+      }
+      .pic-stars svg {
+        width: 82px;
+        height: 82px;
+        fill: var(--star);
+        stroke: none;
+      }
+      .pic-count {
+        font-size: 60px;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      .pic-rev {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 36px 44px 32px;
+        border-radius: 38px;
+        background: var(--card);
+        color: var(--ink);
+        text-align: center;
+      }
+      .pic-q {
+        font-size: 47px;
+        font-weight: 700;
+        line-height: 1.28;
+      }
+      .pic-who {
+        margin-top: 14px;
+        font-size: 40px;
+        font-weight: 800;
+        color: var(--accent);
+      }
+      .pic-thx {
+        font-size: 46px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+
+      /* ---------- Screen 7: a general social feed, and a story ---------- */
+      #scr-feed {
+        background: var(--white);
+        color: var(--ink);
+        z-index: 7;
+      }
+      #scr-feed .status {
+        color: var(--ink);
+      }
+      .fd-top {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100px;
+        height: 96px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 32px;
+        border-bottom: 2px solid var(--gray);
+        font-size: 34px;
+        font-weight: 800;
+      }
+      .fd-top svg,
+      .fd-head svg.i,
+      .st-head svg.i {
+        width: 44px;
+        height: 44px;
+        stroke-width: 2.2;
+      }
+      .fd-head {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 196px;
+        height: 104px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 0 28px;
+      }
+      .fd-head .logo,
+      .st-head .logo {
+        width: 68px;
+        height: 68px;
+      }
+      .fd-name,
+      .st-name {
+        flex: 1;
+        font-size: 32px;
+        font-weight: 800;
+      }
+      #fd-ph {
+        position: absolute;
+        left: 0;
+        top: 300px;
+        width: 704px;
+        height: 704px;
+        background: var(--paper-2);
+      }
+      .fd-acts {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 1004px;
+        height: 100px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        padding: 0 30px;
+      }
+      .fd-acts svg {
+        width: 52px;
+        height: 52px;
+        stroke-width: 2;
+      }
+      .fd-acts svg:last-child {
+        margin-inline-start: auto;
+      }
+      .fd-cap {
+        position: absolute;
+        left: 30px;
+        right: 30px;
+        top: 1108px;
+        font-size: 30px;
+        font-weight: 800;
+      }
+      #scr-story {
+        background: linear-gradient(165deg, #1a4a2b 0%, #0d2a17 60%, #081c0f 100%);
+        color: var(--white);
+        z-index: 8;
+      }
+      .st-bars {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        top: 112px;
+        display: flex;
+        gap: 10px;
+        direction: ltr;
+      }
+      .st-bar {
+        flex: 1;
+        height: 7px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.32);
+        overflow: hidden;
+      }
+      #st-fill {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: var(--white);
+        transform-origin: 0 50%;
+      }
+      .st-head {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        top: 142px;
+        height: 96px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .st-head .logo {
+        border-radius: 50%;
+        box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9);
+      }
+      #st-ph {
+        position: absolute;
+        left: 36px;
+        top: 330px;
+        width: 632px;
+        height: 632px;
+      }
+      .st-foot {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        bottom: 46px;
+        height: 88px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+      .st-in {
+        flex: 1;
+        height: 84px;
+        box-sizing: border-box;
+        border-radius: 42px;
+        border: 3px solid rgba(255, 255, 255, 0.5);
+      }
+      .st-foot svg {
+        width: 54px;
+        height: 54px;
+        stroke-width: 2;
+      }
+      .cap.sm .cap-inner {
+        font-size: 62px;
+      }
+
       /* ---------- Finger and tap ripples ---------- */
       #finger {
         position: absolute;
@@ -1064,7 +1450,7 @@
         height: 132px;
         opacity: 0;
         z-index: 50;
-        filter: drop-shadow(0 10px 14px rgba(0, 8, 20, 0.45));
+        filter: drop-shadow(0 10px 14px rgba(10, 30, 15, 0.35));
       }
       #finger svg {
         width: 100%;
@@ -1077,7 +1463,7 @@
         margin: -55px 0 0 -55px;
         border-radius: 50%;
         border: 6px solid var(--teal);
-        background: rgba(18, 181, 166, 0.22);
+        background: rgba(0, 115, 41, 0.18);
         opacity: 0;
         z-index: 49;
       }
@@ -1096,10 +1482,13 @@
         text-align: center;
       }
       .end-main {
-        font-size: 76px;
+        font-family: var(--display);
+        font-size: 84px;
         font-weight: 800;
-        line-height: 1.28;
-        letter-spacing: -0.5px;
+        line-height: 1.2;
+      }
+      .end-main #end-l2 {
+        color: var(--accent);
       }
       .end-main span {
         display: block;
@@ -1118,25 +1507,47 @@
         align-items: center;
         gap: 22px;
         font-size: 42px;
-        font-weight: 600;
+        font-weight: 700;
+        color: var(--muted);
         opacity: 0;
+      }
+      .end-by bdi {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--ink);
       }
       .end-by i {
         display: block;
         width: 3px;
         height: 40px;
         border-radius: 2px;
-        background: rgba(255, 255, 255, 0.45);
+        background: var(--rule);
       }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="41" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="50.65" data-width="1080" data-height="1920">
       <!-- Persistent background -->
       <div id="bg" data-layout-allow-overflow>
+        <div id="bg-dots"></div>
         <div class="glow" id="glow-a"></div>
         <div class="glow" id="glow-b"></div>
       </div>
+
+      <!-- Persistent top bar: wordmark, whose screen it is, progress -->
+      <div id="topbar">
+        <div class="wordmark">EZ<b>.</b>Path<b>.</b>AI</div>
+        <div id="chap" data-layout-allow-overlap>
+          <div class="chap-item" id="ch1"><span class="chap-num">01</span><span class="chap-lbl">הזמנה חדשה</span></div>
+          <div class="chap-item" id="ch2"><span class="chap-num">02</span><span class="chap-lbl">הטלפון של נועה</span></div>
+          <div class="chap-item" id="ch3"><span class="chap-num">03</span><span class="chap-lbl">הטלפון של דני</span></div>
+          <div class="chap-item" id="ch4"><span class="chap-num">04</span><span class="chap-lbl">המייל של בעלת החנות</span></div>
+          <div class="chap-item" id="ch5"><span class="chap-num">05</span><span class="chap-lbl">פוסט וסטורי</span></div>
+          <div class="chap-item" id="ch6"><span class="chap-num">06</span><span class="chap-lbl">מה זה נותן לחנות</span></div>
+        </div>
+      </div>
+      <div id="prog"><div id="prog-fill"></div></div>
 
       <!-- Scene 1: opening title (0 to 3) -->
       <section id="s0" class="scene clip" dir="rtl" lang="he" data-start="0" data-duration="2.6" data-track-index="2">
@@ -1182,11 +1593,7 @@
       </section>
 
       <!-- Scenes 3 to 6: one phone, four screens (7.4 to 43.2) -->
-      <section id="sp" class="scene clip" dir="rtl" lang="he" data-start="5.534" data-duration="23.009" data-track-index="1">
-        <div class="who" id="who1"><div class="who-in"><i class="ic" data-icon="smartphone"></i><span>הטלפון של נועה</span></div></div>
-        <div class="who" id="who2"><div class="who-in"><i class="ic" data-icon="smartphone"></i><span>הטלפון של דני</span></div></div>
-        <div class="who" id="who3"><div class="who-in"><i class="ic" data-icon="mail"></i><span>המייל של יעל, בעלת החנות</span></div></div>
-
+      <section id="sp" class="scene clip" dir="rtl" lang="he" data-start="5.534" data-duration="32.402" data-track-index="1">
         <div id="phone" data-layout-allow-overflow>
           <div class="ph-body"></div>
           <div class="ph-screen" id="ph-screen">
@@ -1296,38 +1703,74 @@
               </div>
             </div>
 
-            <!-- Screen 6: the mail the shop owner gets -->
+            <!-- Screen 6: the inbox of the shop owner, and the mail that opens -->
             <div class="scr" id="scr-mail" data-layout-allow-overlap>
               <div class="status">
                 <span>09:12</span>
                 <span class="sys"><span class="sig"><i style="height: 8px"></i><i style="height: 12px"></i><i style="height: 16px"></i><i style="height: 21px"></i></span><span class="batt"><i></i></span></span>
               </div>
               <div class="ml-top"><i class="ic" data-icon="arrow-right"></i><span>דואר נכנס</span><i class="ic" data-icon="mail"></i></div>
-              <div class="ml-body">
-                <div class="ml-subj" id="ml-subj">התמונה השבועית שלך מוכנה</div>
-                <div class="ml-from" id="ml-from">
+              <div class="ml-list">
+                <div class="ml-row" id="ml-new">
                   <div class="ml-av">ב</div>
-                  <div>
-                    <div class="ml-fname">בניה</div>
-                    <div class="ml-fto">אל: יעל</div>
-                  </div>
-                  <div class="ml-time"><bdi dir="ltr">09:12</bdi></div>
+                  <div class="ml-rtx"><div class="ml-rname">בניה</div><div class="ml-rsubj">הביקורות החדשות שלך מוכנות לפרסום</div></div>
+                  <div class="ml-rtime"><bdi dir="ltr">09:12</bdi></div>
+                  <div class="ml-dot"></div>
                 </div>
-                <div class="post" id="post">
-                  <div class="logo" data-logo></div>
-                  <div class="post-name">בית הלבנה</div>
-                  <div class="post-stars" id="post-stars"></div>
-                  <div class="post-txt" id="post-txt"><bdi dir="ltr">4</bdi> ביקורות חדשות השבוע</div>
-                </div>
-                <div class="ml-dl" id="ml-dl"><i class="ic" data-icon="download"></i><span>הורדת התמונה</span></div>
+                  <div class="ml-row old"><div class="ml-av"></div><div class="ml-rtx"><div class="sk w1"></div><div class="sk w2"></div></div></div>
+                  <div class="ml-row old"><div class="ml-av"></div><div class="ml-rtx"><div class="sk w1"></div><div class="sk w2"></div></div></div>
+                  <div class="ml-row old"><div class="ml-av"></div><div class="ml-rtx"><div class="sk w1"></div><div class="sk w2"></div></div></div>
+                  <div class="ml-row old"><div class="ml-av"></div><div class="ml-rtx"><div class="sk w1"></div><div class="sk w2"></div></div></div>
+                  <div class="ml-row old"><div class="ml-av"></div><div class="ml-rtx"><div class="sk w1"></div><div class="sk w2"></div></div></div>
+                  <div class="ml-row old"><div class="ml-av"></div><div class="ml-rtx"><div class="sk w1"></div><div class="sk w2"></div></div></div>
               </div>
+              <div id="ml-open">
+                <div class="ml-body">
+                  <div class="ml-subj">הביקורות החדשות שלך מוכנות לפרסום</div>
+                  <div class="ml-from">
+                    <div class="ml-av">ב</div>
+                    <div>
+                      <div class="ml-fname">בניה</div>
+                      <div class="ml-fto">אל: יעל</div>
+                    </div>
+                    <div class="ml-time"><bdi dir="ltr">09:12</bdi></div>
+                  </div>
+                  <div id="ml-ph"></div>
+                  <div class="ml-dl"><i class="ic" data-icon="download"></i><span>הורדת התמונה</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screen 7: the picture as a post in a general social feed. No real network, no counts. -->
+            <div class="scr" id="scr-feed" data-layout-allow-overlap>
+              <div class="status">
+                <span>09:30</span>
+                <span class="sys"><span class="sig"><i style="height: 8px"></i><i style="height: 12px"></i><i style="height: 16px"></i><i style="height: 21px"></i></span><span class="batt"><i></i></span></span>
+              </div>
+              <div class="fd-top"><span>פוסט חדש</span><i class="ic" data-icon="x"></i></div>
+              <div class="fd-head"><div class="logo" data-logo></div><div class="fd-name">בית הלבנה</div><i class="ic" data-icon="ellipsis"></i></div>
+              <div id="fd-ph"></div>
+              <div class="fd-acts"><i class="ic" data-icon="heart"></i><i class="ic" data-icon="message-circle"></i><i class="ic" data-icon="send"></i><i class="ic" data-icon="bookmark"></i></div>
+              <div class="fd-cap"><div>בית הלבנה</div><div class="sk w2"></div><div class="sk w3"></div></div>
+            </div>
+
+            <!-- Screen 8: the same picture as a story -->
+            <div class="scr" id="scr-story" data-layout-allow-overlap>
+              <div class="status">
+                <span>09:31</span>
+                <span class="sys"><span class="sig"><i style="height: 8px"></i><i style="height: 12px"></i><i style="height: 16px"></i><i style="height: 21px"></i></span><span class="batt"><i></i></span></span>
+              </div>
+              <div class="st-bars"><div class="st-bar"><i id="st-fill"></i></div><div class="st-bar"></div><div class="st-bar"></div></div>
+              <div class="st-head"><div class="logo" data-logo></div><div class="st-name">בית הלבנה</div><i class="ic" data-icon="x"></i></div>
+              <div id="st-ph"></div>
+              <div class="st-foot"><div class="st-in"></div><i class="ic" data-icon="heart"></i><i class="ic" data-icon="send"></i></div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Scene 7: what the reviews give the shop (43 to 53) -->
-      <section id="sv" class="scene clip" dir="rtl" lang="he" data-start="28.286" data-duration="8.28" data-track-index="2">
+      <section id="sv" class="scene clip" dir="rtl" lang="he" data-start="37.936" data-duration="8.28" data-track-index="2">
         <div class="pf" id="pf">
           <div class="logo" data-logo></div>
           <div class="pf-name">בית הלבנה</div>
@@ -1342,7 +1785,7 @@
       </section>
 
       <!-- Scene 8: end (53 to 59) -->
-      <section id="s7" class="scene clip" dir="rtl" lang="he" data-start="36.302" data-duration="4.698" data-track-index="3">
+      <section id="s7" class="scene clip" dir="rtl" lang="he" data-start="45.952" data-duration="4.698" data-track-index="3">
         <div class="end" id="end">
           <div class="end-main"><span id="end-l1">הכל עובד מאחורי הקלעים,</span><span id="end-l2">בלי שאתה צריך לעשות כלום</span></div>
           <div class="end-rule" id="end-rule"></div>
@@ -1352,19 +1795,37 @@
 
       <!-- Captions (each one is its own clip) -->
       <div class="cap clip" id="cap1" data-start="2.6" data-duration="3.56" data-track-index="5">
-        <div class="cap-inner" dir="rtl" lang="he">לקוחה קנתה אצלך, וההזמנה הגיעה אליה</div>
+        <div class="cap-inner" dir="rtl" lang="he">לקוחה קנתה אצלך, <span class="hl">וההזמנה הגיעה אליה</span></div>
       </div>
       <div class="cap clip" id="cap3" data-start="6.874" data-duration="3.808" data-track-index="5">
-        <div class="cap-inner" dir="rtl" lang="he">היא מקבלת הודעה אישית בוואטסאפ, בשם שלך ושל החנות</div>
+        <div class="cap-inner" dir="rtl" lang="he">היא מקבלת הודעה אישית בוואטסאפ, <span class="hl">בשם שלך ושל החנות</span></div>
       </div>
-      <div class="cap clip" id="cap4" data-start="11.507" data-duration="6.298" data-track-index="5">
-        <div class="cap-inner" dir="rtl" lang="he">לוחצת, ומגיעה ישר לכתיבת ביקורת בגוגל</div>
+      <div class="cap clip" id="cap4" data-start="11.507" data-duration="4.848" data-track-index="5">
+        <div class="cap-inner" dir="rtl" lang="he">לוחצת, ומגיעה ישר <span class="hl">לכתיבת ביקורת בגוגל</span></div>
       </div>
-      <div class="cap clip" id="cap5" data-start="18.503" data-duration="5.803" data-track-index="5">
-        <div class="cap-inner" dir="rtl" lang="he">מי שלא לחץ מקבל תזכורת אחת, ולא יותר</div>
+      <div class="cap clip" id="cap5" data-start="17.053" data-duration="5.847" data-track-index="5">
+        <div class="cap-inner" dir="rtl" lang="he">מי שלא לחץ מקבל <span class="hl">תזכורת אחת, ולא יותר</span></div>
       </div>
-      <div class="cap clip" id="cap6" data-start="25.004" data-duration="3.282" data-track-index="5">
-        <div class="cap-inner" dir="rtl" lang="he">אפשר גם לקבל תמונה מוכנה לאינסטגרם ולפייסבוק</div>
+      <div class="cap clip" id="cap6a" data-start="23.4" data-duration="3.2" data-track-index="5">
+        <div class="cap-inner" dir="rtl" lang="he">פעם בשבועיים מגיעה אליך למייל <span class="hl">תמונה מוכנה</span></div>
+      </div>
+      <div class="cap sm clip" id="cap6b" data-start="26.8" data-duration="5.6" data-track-index="5">
+        <div class="cap-inner" dir="rtl" lang="he">עם הלוגו שלך, כמה ביקורות נוספו, <span class="hl">וביקורת אחת שלקוח כתב</span></div>
+      </div>
+      <div class="cap clip" id="cap6c" data-start="32.5" data-duration="4.8" data-track-index="5">
+        <div class="cap-inner" dir="rtl" lang="he">ונשאר רק להעלות <span class="hl">לאינסטגרם ולפייסבוק</span></div>
+      </div>
+
+      <!-- The ready made picture. One element: it sits in the mail, grows, then lands in the post and the story. -->
+      <div id="pic" dir="rtl" lang="he" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="pic-head"><div class="logo" data-logo></div><div class="pic-name">בית הלבנה</div></div>
+        <div class="pic-stars" id="pic-stars"></div>
+        <div class="pic-count"><bdi dir="ltr">8</bdi> ביקורות חדשות בגוגל</div>
+        <div class="pic-rev" id="pic-rev">
+          <div class="pic-q">הגיע מהר, ארוז יפה, ובדיוק כמו בתמונות. בטוח אזמין שוב</div>
+          <div class="pic-who">מיכל</div>
+        </div>
+        <div class="pic-thx">תודה לכל מי שכתב לנו</div>
       </div>
 
       <!-- Finger and tap ripples (persistent overlay) -->
@@ -1373,22 +1834,26 @@
       <div class="ripple" id="rp2"></div>
       <div class="ripple" id="rp3"></div>
       <div class="ripple" id="rp4"></div>
+      <div class="ripple" id="rp5"></div>
 
       <!-- Audio. Track 10: music bed. Track 11: message sounds. Track 12: taps. -->
-      <audio id="music" src="assets/audio/music.mp3" data-start="0" data-duration="41" data-track-index="10" data-volume="1"></audio>
+      <audio id="music" src="assets/audio/music.mp3" data-start="0" data-duration="50.65" data-track-index="10" data-volume="1"></audio>
       <audio id="sfx-pop-1" src="assets/audio/pop.mp3" data-start="2.56" data-duration="0.72" data-track-index="11" data-volume="0.18"></audio>
       <audio id="sfx-pop-2" src="assets/audio/pop.mp3" data-start="4.47" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
       <audio id="sfx-pop-4" src="assets/audio/pop.mp3" data-start="6.38" data-duration="0.72" data-track-index="11" data-volume="0.22"></audio>
       <audio id="sfx-tap-1" src="assets/audio/click-soft.mp3" data-start="11.59" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
       <audio id="sfx-tap-2" src="assets/audio/click-soft.mp3" data-start="13.1" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="sfx-tap-4" src="assets/audio/click-soft.mp3" data-start="14.01" data-duration="0.37" data-track-index="12" data-volume="0.32"></audio>
-      <audio id="sfx-tap-3" src="assets/audio/click-soft.mp3" data-start="16" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="sfx-pop-5" src="assets/audio/pop.mp3" data-start="16.32" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
-      <audio id="sfx-pop-6" src="assets/audio/pop.mp3" data-start="20.39" data-duration="0.72" data-track-index="11" data-volume="0.22"></audio>
-      <audio id="sfx-pop-7" src="assets/audio/pop.mp3" data-start="25.22" data-duration="0.72" data-track-index="11" data-volume="0.18"></audio>
-      <audio id="sfx-pop-8" src="assets/audio/pop.mp3" data-start="29.4" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
-      <audio id="sfx-pop-9" src="assets/audio/pop.mp3" data-start="31.2" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
-      <audio id="sfx-pop-10" src="assets/audio/pop.mp3" data-start="33" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-tap-3" src="assets/audio/click-soft.mp3" data-start="14.55" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="sfx-pop-5" src="assets/audio/pop.mp3" data-start="14.87" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
+      <audio id="sfx-pop-6" src="assets/audio/pop.mp3" data-start="18.94" data-duration="0.72" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="sfx-pop-7" src="assets/audio/pop.mp3" data-start="24.05" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
+      <audio id="sfx-tap-5" src="assets/audio/click-soft.mp3" data-start="25.3" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="sfx-pop-11" src="assets/audio/pop.mp3" data-start="26.6" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-12" src="assets/audio/pop.mp3" data-start="32.45" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-13" src="assets/audio/pop.mp3" data-start="34.65" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-8" src="assets/audio/pop.mp3" data-start="39.05" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-9" src="assets/audio/pop.mp3" data-start="40.85" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-10" src="assets/audio/pop.mp3" data-start="42.65" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
     </div>
 
     <script>
@@ -1412,13 +1877,18 @@
           smartphone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
           "shield-check": '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
           "map-pin": '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+          heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+          "message-circle": '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+          send: '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
+          bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+          ellipsis: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
         };
         const svg = (name, cls) =>
           '<svg viewBox="0 0 24 24" class="i' + (cls ? " " + cls : "") + '" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + "</svg>";
 
         // Shop mark for the invented shop "בית הלבנה": a crescent moon and a dot. Not a real logo.
         const LOGO =
-          '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#12B5A6"/><path d="M21.33 13.67 A11.6 11.6 0 1 0 33.54 29.06 A9.9 9.9 0 0 1 21.33 13.67 Z" fill="#fff"/><circle cx="33.2" cy="15.6" r="2.3" fill="#fff"/></svg>';
+          '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#007329"/><path d="M21.33 13.67 A11.6 11.6 0 1 0 33.54 29.06 A9.9 9.9 0 0 1 21.33 13.67 Z" fill="#fff"/><circle cx="33.2" cy="15.6" r="2.3" fill="#fff"/></svg>';
 
         // Hand with a pointing index finger. Fingertip sits at (8, 2) in the 24 unit box.
         const FINGER =
@@ -1444,11 +1914,14 @@
         h = "";
         for (const ch of REVIEW_TEXT) h += '<span class="tc">' + ch + "</span>";
         $("rv-text").innerHTML = h + '<i class="caret" id="caret"></i>';
+        // The text field of the review window stays empty. Set to true to let Noa type the short review.
+        const TYPE_REVIEW = false;
+        if (!TYPE_REVIEW) $("caret").style.display = "none";
         const TYPED = $("rv-text").querySelectorAll(".tc");
         h = "";
         for (let i = 0; i < 5; i++) h += svg("star");
         $("done-stars").innerHTML = h;
-        $("post-stars").innerHTML = h;
+        $("pic-stars").innerHTML = h;
         $("title-stars").innerHTML = h;
         $("pf-stars").innerHTML = h;
 
@@ -1480,7 +1953,20 @@
             star5: pos($("rs4")),
             post: pos($("rv-post")),
             field: pos($("rv-field")),
+            mlrow: pos($("ml-new")),
           };
+          // Where the picture sits in the mail, the post and the story, as an offset from its full size place
+          const PIC_CX = 540,
+            PIC_CY = 830,
+            PIC_W = 920;
+          const slot = (id) => {
+            const q = pos($(id));
+            return { x: q.cx - PIC_CX, y: q.cy - PIC_CY, scale: q.w / PIC_W };
+          };
+          const S_MAIL = slot("ml-ph"),
+            S_FEED = slot("fd-ph"),
+            S_STORY = slot("st-ph");
+          const ROW_H = $("ml-new").offsetHeight;
           // The finger taps beside the label, so the word on the button stays readable
           const CTA_DX = 205,
             POST_DX = 150;
@@ -1507,14 +1993,15 @@
           }
           function capIn(id, t, tOut) {
             const el = "#" + id + " .cap-inner";
-            tl.fromTo(el, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t);
-            tl.to(el, { opacity: 0, y: -14, duration: 0.3, ease: "power2.in" }, tOut);
+            tl.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t);
+            tl.fromTo("#" + id + " .hl", { backgroundSize: "0% 28px" }, { backgroundSize: "100% 28px", duration: 0.45, ease: "power2.inOut" }, t + 0.4);
+            tl.to(el, { opacity: 0, y: -18, duration: 0.28, ease: "power2.in" }, tOut);
           }
+          // the label in the top bar says whose screen is on show
           function whoIn(id, t, tOut) {
-            tl.fromTo("#" + id, { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t);
-            tl.to("#" + id, { opacity: 0, y: -18, duration: 0.3, ease: "power2.in" }, tOut);
+            tl.fromTo("#" + id, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, t);
+            tl.to("#" + id, { opacity: 0, y: -26, duration: 0.3, ease: "power2.in" }, tOut);
           }
-          // The phone leaves to the left and a different person's phone comes in from the right
           function swapPhone(t, hideSel, showSel) {
             tl.to("#phone", { x: -1150, rotation: -3, duration: 0.5, ease: "power2.in" }, t);
             tl.set(hideSel, { visibility: "hidden" }, t + 0.52);
@@ -1528,10 +2015,10 @@
           }
 
           // ---------------- Background ambient drift ----------------
-          tl.fromTo("#glow-a", { x: 0, y: 0 }, { x: 160, y: 120, duration: 29.5, ease: "sine.inOut" }, 0);
-          tl.to("#glow-a", { x: 40, y: 260, duration: 29.5, ease: "sine.inOut" }, 29.5);
-          tl.fromTo("#glow-b", { x: 0, y: 0 }, { x: -220, y: -160, duration: 29.5, ease: "sine.inOut" }, 0);
-          tl.to("#glow-b", { x: -60, y: -380, duration: 29.5, ease: "sine.inOut" }, 29.5);
+          tl.fromTo("#glow-a", { x: 0, y: 0 }, { x: 160, y: 120, duration: 34.5, ease: "sine.inOut" }, 0);
+          tl.to("#glow-a", { x: 40, y: 260, duration: 34.5, ease: "sine.inOut" }, 34.5);
+          tl.fromTo("#glow-b", { x: 0, y: 0 }, { x: -220, y: -160, duration: 34.5, ease: "sine.inOut" }, 0);
+          tl.to("#glow-b", { x: -60, y: -380, duration: 34.5, ease: "sine.inOut" }, 34.5);
 
           // ---------------- Scene 1 (0 to 3): opening title ----------------
           tl.fromTo("#tt1", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.25);
@@ -1541,6 +2028,7 @@
 
           // ---------------- Scene 2 (3 to 8): a new order, and the parcel has arrived ----------------
           tl.fromTo("#ocard", { opacity: 0, y: 90, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 3.05);
+          whoIn("ch1", 3.2, 7.25);
           capIn("cap1", 3.35, 7.25);
           // the order turns into a parcel that has arrived
           tl.to("#ocard", { opacity: 0, scale: 0.5, y: 60, duration: 0.5, ease: "power2.in" }, 5.1);
@@ -1551,7 +2039,7 @@
 
           // ---------------- Scene 3 (8 to 19): the message ----------------
           tl.fromTo("#phone", { y: 1560, scale: 0.94 }, { y: 0, scale: 1, duration: 0.75, ease: "power3.out" }, 7.55);
-          whoIn("who1", 8.0, 27.5);
+          whoIn("ch2", 8.0, 27.5);
           pop("#msg1 .bubble", 8.35, { from: 0.82, d: 0.45 });
           tl.fromTo("#cta1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 8.7);
           capIn("cap3", 9.1, 18.45);
@@ -1564,13 +2052,13 @@
             18.85,
           );
           tap(19.9, "rp1", P.cta1, CTA_DX, 4);
-          tl.to("#cta1", { backgroundColor: "#d8f3ef", duration: 0.12, ease: "none" }, 19.98);
+          tl.to("#cta1", { backgroundColor: "#d0eed5", duration: 0.12, ease: "none" }, 19.98);
           capIn("cap4", 20.0, 27.45);
           tl.set("#scr-review", { visibility: "visible" }, 20.19);
           tl.fromTo("#scr-review", { y: SCREEN_H }, { y: 0, duration: 0.6, ease: "power3.out" }, 20.2);
           tl.set("#scr-chat", { visibility: "hidden" }, 20.82);
           tl.to("#finger", { x: "+=120", y: "+=220", duration: 0.5, ease: "power2.inOut" }, 20.25);
-          tl.fromTo("#caret", { opacity: 1 }, { opacity: 0, duration: 0.05, ease: "none", repeat: 3, repeatDelay: 0.45, yoyo: true }, 20.6);
+          if (TYPE_REVIEW) tl.fromTo("#caret", { opacity: 1 }, { opacity: 0, duration: 0.05, ease: "none", repeat: 3, repeatDelay: 0.45, yoyo: true }, 20.6);
           // five stars
           tl.to("#finger", { x: fingerTo(P.star5).x, y: fingerTo(P.star5).y, duration: 0.8, ease: "power3.inOut" }, 20.85);
           tap(21.7, "rp2", P.star5);
@@ -1579,16 +2067,18 @@
             tl.fromTo("#rs" + i, { scale: 1 }, { scale: 1.25, duration: 0.14, ease: "power2.out" }, 21.78 + i * 0.09);
             tl.to("#rs" + i, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 21.92 + i * 0.09);
           }
-          tl.to("#rv-post", { backgroundColor: "#0b7f75", color: "#ffffff", duration: 0.3, ease: "power1.out" }, 22.3);
+          tl.to("#rv-post", { backgroundColor: "#007329", color: "#ffffff", duration: 0.3, ease: "power1.out" }, 22.3);
           // a few words in the text field
           const FIELD_DX = 150,
             FIELD_DY = 60;
-          tl.to("#finger", { x: fingerTo(P.field, FIELD_DX).x, y: fingerTo(P.field, FIELD_DX, FIELD_DY).y, duration: 0.55, ease: "power3.inOut" }, 22.2);
-          tap(22.8, "rp4", P.field, FIELD_DX, FIELD_DY);
-          tl.set("#caret", { opacity: 1 }, 22.8);
-          tl.to("#rv-field", { borderColor: "#12b5a6", duration: 0.15, ease: "none" }, 22.86);
-          tl.to("#finger", { x: fingerTo(P.post, POST_DX).x + 40, y: fingerTo(P.post, POST_DX).y - 96, duration: 0.5, ease: "power2.inOut" }, 23.0);
-          TYPED.forEach((el, i) => tl.set(el, { display: "inline" }, 23.1 + i * 0.036));
+          if (TYPE_REVIEW) {
+            tl.to("#finger", { x: fingerTo(P.field, FIELD_DX).x, y: fingerTo(P.field, FIELD_DX, FIELD_DY).y, duration: 0.55, ease: "power3.inOut" }, 22.2);
+            tap(22.8, "rp4", P.field, FIELD_DX, FIELD_DY);
+            tl.set("#caret", { opacity: 1 }, 22.8);
+            tl.to("#rv-field", { borderColor: "#007329", duration: 0.15, ease: "none" }, 22.86);
+            tl.to("#finger", { x: fingerTo(P.post, POST_DX).x + 40, y: fingerTo(P.post, POST_DX).y - 96, duration: 0.5, ease: "power2.inOut" }, 23.0);
+            TYPED.forEach((el, i) => tl.set(el, { display: "inline" }, 23.1 + i * 0.036));
+          }
           // publish
           tl.to("#finger", { x: fingerTo(P.post, POST_DX).x, y: fingerTo(P.post, POST_DX, 4).y, duration: 0.4, ease: "power3.inOut" }, 25.05);
           tap(25.5, "rp3", P.post, POST_DX, 4);
@@ -1603,7 +2093,7 @@
 
           // ---------------- Scene 5 (28 to 38): one reminder ----------------
           swapPhone(27.5, "#scr-review, #rv-done", "#scr-chat2");
-          whoIn("who2", 28.45, 37.5);
+          whoIn("ch3", 28.45, 37.5);
           capIn("cap5", 28.9, 37.45);
           // a short pause, the first message fades back, and the reminder comes in
           tl.to("#msgd1", { opacity: 0.55, duration: 0.6, ease: "power1.inOut" }, 30.7);
@@ -1611,42 +2101,77 @@
           pop("#msgd2 .bubble", 31.6, { from: 0.82, d: 0.45 });
           tl.fromTo("#cta2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 31.95);
 
-          // ---------------- Scene 6 (38 to 43): a ready made picture by mail ----------------
+          // ---------------- Scene 6 (37.5 to 52.5, at the speed it is written): the ready made picture ----------------
+          // a. the mail comes in, and the finger opens it
           swapPhone(37.5, "#scr-chat2", "#scr-mail");
-          whoIn("who3", 38.4, 42.5);
-          tl.fromTo("#ml-subj", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 38.35);
-          tl.fromTo("#ml-from", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 38.45);
-          tl.fromTo("#post", { opacity: 0, scale: 0.88, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.5)" }, 38.7);
-          capIn("cap6", 38.8, 42.45);
-          tl.fromTo("#post-stars svg", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", stagger: 0.07 }, 39.05);
-          tl.fromTo("#post-txt", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 39.5);
-          tl.fromTo("#ml-dl", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 39.8);
-          tl.to("#post", { scale: 1.02, duration: 1.1, ease: "sine.inOut", repeat: 1, yoyo: true }, 40.2);
-          tl.to("#phone", { y: 1900, duration: 0.55, ease: "power3.in" }, 42.5);
-          tl.set("#phone", { visibility: "hidden" }, 43.07);
+          whoIn("ch4", 38.4, 46.95);
+          capIn("cap6a", 38.5, 41.3);
+          tl.fromTo(".ml-row.old", { y: -ROW_H }, { y: 0, duration: 0.45, ease: "power3.out" }, 38.9);
+          tl.fromTo("#ml-new", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 38.95);
+          const ROW_DX = -150,
+            ROW_DY = 34;
+          tl.fromTo(
+            "#finger",
+            { x: 1120, y: fingerTo(P.mlrow).y + 260, opacity: 0, scale: 1 },
+            { x: fingerTo(P.mlrow, ROW_DX).x, y: fingerTo(P.mlrow, ROW_DX, ROW_DY).y, opacity: 1, duration: 0.75, ease: "power3.out" },
+            39.35,
+          );
+          tap(40.2, "rp5", P.mlrow, ROW_DX, ROW_DY);
+          tl.to("#ml-new", { backgroundColor: "#d0eed5", duration: 0.12, ease: "none" }, 40.28);
+          tl.fromTo("#ml-open", { autoAlpha: 0, x: -90 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "power3.out" }, 40.42);
+          tl.fromTo(
+            "#pic",
+            { autoAlpha: 0, x: S_MAIL.x - 90, y: S_MAIL.y, scale: S_MAIL.scale },
+            { autoAlpha: 1, x: S_MAIL.x, duration: 0.4, ease: "power3.out" },
+            40.42,
+          );
+          tl.to("#finger", { x: "+=340", y: "+=300", opacity: 0, duration: 0.5, ease: "power2.in" }, 40.5);
+          tl.set(".ml-list", { visibility: "hidden" }, 40.84);
+          // b. the picture grows and fills most of the frame
+          tl.to("#phone", { y: 1900, duration: 0.6, ease: "power3.in" }, 41.45);
+          tl.to("#pic", { x: 0, y: 0, scale: 1, duration: 0.85, ease: "power3.inOut" }, 41.4);
+          capIn("cap6b", 41.9, 47.05);
+          tl.to("#pic-stars svg", { scale: 1.25, duration: 0.16, ease: "power2.out", stagger: 0.07, yoyo: true, repeat: 1 }, 42.5);
+          tl.to("#pic-rev", { scale: 1.03, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 43.6);
+          tl.set("#scr-mail", { visibility: "hidden" }, 46.6);
+          tl.set("#scr-feed", { visibility: "visible" }, 46.6);
+          // c. the same picture as a post, and then as a story
+          tl.to("#phone", { y: 0, duration: 0.65, ease: "power3.out" }, 47.15);
+          tl.to("#pic", { x: S_FEED.x, y: S_FEED.y, scale: S_FEED.scale, borderRadius: 0, duration: 0.75, ease: "power3.inOut" }, 47.15);
+          whoIn("ch5", 47.4, 51.9);
+          capIn("cap6c", 47.6, 51.85);
+          tl.set("#scr-story", { visibility: "visible" }, 49.55);
+          tl.fromTo("#scr-story", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out" }, 49.56);
+          tl.to("#pic", { x: S_STORY.x, y: S_STORY.y, scale: S_STORY.scale, borderRadius: 48, duration: 0.55, ease: "power3.inOut" }, 49.5);
+          tl.set("#scr-feed", { visibility: "hidden" }, 49.95);
+          tl.fromTo("#st-fill", { scaleX: 0 }, { scaleX: 1, duration: 2.3, ease: "none" }, 49.65);
+          tl.to("#phone", { y: 1900, duration: 0.55, ease: "power3.in" }, 51.9);
+          tl.to("#pic", { y: "+=1900", duration: 0.55, ease: "power3.in" }, 51.9);
+          tl.set("#phone, #pic", { visibility: "hidden" }, 52.47);
 
-          // ---------------- Scene 7 (43 to 53): what the reviews give the shop ----------------
-          tl.fromTo("#pf", { opacity: 0, y: 70, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 43.05);
-          tl.fromTo("#pf-stars svg", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.2)", stagger: 0.08 }, 43.45);
+          // ---------------- Scene 7: what the reviews give the shop ----------------
+          whoIn("ch6", 53.15, 62.5);
+          tl.fromTo("#pf", { opacity: 0, y: 70, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 53.05);
+          tl.fromTo("#pf-stars svg", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.2)", stagger: 0.08 }, 53.45);
           ["#val1", "#val2", "#val3"].forEach((sel, i) => {
-            const t = 44.2 + i * 2.6;
+            const t = 54.2 + i * 2.6;
             tl.fromTo(sel, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, t);
             tl.fromTo(sel + " .val-ic", { scale: 0.4, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, t + 0.1);
           });
-          tl.to("#pf, .val", { opacity: 0, y: -40, duration: 0.35, ease: "power2.in", stagger: 0.04 }, 52.5);
+          tl.to("#pf, .val", { opacity: 0, y: -40, duration: 0.35, ease: "power2.in", stagger: 0.04 }, 62.5);
 
-          // ---------------- Scene 8 (53 to 59): end ----------------
-          tl.fromTo("#end-l1", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 53.15);
-          tl.fromTo("#end-l2", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 53.55);
-          tl.fromTo("#end-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power3.inOut" }, 54.1);
-          tl.fromTo("#end-by", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 54.45);
-          tl.to("#end", { scale: 1.025, duration: 4.4, ease: "sine.inOut", transformOrigin: "50% 50%" }, 54.4);
+          // ---------------- Scene 8: end ----------------
+          tl.fromTo("#end-l1", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 63.15);
+          tl.fromTo("#end-l2", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 63.55);
+          tl.fromTo("#end-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power3.inOut" }, 64.1);
+          tl.fromTo("#end-by", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 64.45);
+          tl.to("#end", { scale: 1.025, duration: 4.4, ease: "sine.inOut", transformOrigin: "50% 50%" }, 64.4);
 
           // ---------------- Pace ----------------
-          // The scenes above are written on a 59 second clock. The video itself runs on a
+          // The scenes above are written on a long clock. The video itself runs on a
           // shorter clock: moves keep close to their speed, and the waits between them are cut.
-          // PACE holds pairs of [second on the 59 second clock, second in the video].
-          const PACE = [[0, 0], [1.6, 1.5], [2.75, 2.2], [3.65, 3], [5.1, 3.9], [6.25, 4.9], [7.25, 5.4], [9.6, 7.5], [18.85, 10.7], [20.85, 12.4], [22.3, 13.6], [23.1, 14.25], [25, 15.55], [26.6, 17], [27.45, 17.5], [29.4, 19.2], [30.7, 19.6], [32.3, 21], [37.45, 24], [40.2, 26.4], [42.45, 27.9], [44.2, 29.4], [44.8, 29.95], [46.8, 31.2], [47.4, 31.75], [49.4, 33], [50, 33.55], [52.5, 35.95], [55, 38.15], [59, 41]];
+          // PACE holds pairs of [second on the long clock, second in the video].
+          const PACE = [[0, 0], [1.6, 1.5], [2.75, 2.2], [3.65, 3], [5.1, 3.9], [6.25, 4.9], [7.25, 5.4], [9.6, 7.5], [18.85, 10.7], [20.85, 12.4], [22.3, 13.6], [25, 14.1], [26.6, 15.55], [27.45, 16.05], [29.4, 17.75], [30.7, 18.15], [32.3, 19.55], [37.45, 22.55], [52.45, 37.55], [54.2, 39.05], [54.8, 39.6], [56.8, 40.85], [57.4, 41.4], [59.4, 42.65], [60, 43.2], [62.5, 45.6], [65, 47.8], [69, 50.65]];
           const LONG = PACE[PACE.length - 1][0],
             SHORT = PACE[PACE.length - 1][1];
           function longAt(sec) {
@@ -1660,7 +2185,8 @@
             return LONG;
           }
           const main = gsap.timeline({ paused: true });
-          main.fromTo(tl, { time: 0 }, { time: LONG, duration: SHORT, ease: (p) => longAt(p * SHORT) / LONG });
+          main.fromTo("#prog-fill", { scaleX: 0 }, { scaleX: 1, duration: SHORT, ease: "none" }, 0);
+          main.fromTo(tl, { time: 0 }, { time: LONG, duration: SHORT, ease: (p) => longAt(p * SHORT) / LONG }, 0);
 
           window.__timelines = window.__timelines || {};
           window.__timelines["main"] = main;
@@ -1668,9 +2194,11 @@
         }
 
         Promise.all([
-          document.fonts.load('800 70px "Heebo"', "אבגד"),
-          document.fonts.load('400 36px "Heebo"', "אבגד"),
-          document.fonts.load('800 70px "Heebo"', "0123,."),
+          document.fonts.load('800 70px "Frank Ruhl Libre"', "אבגד"),
+          document.fonts.load('700 52px "Frank Ruhl Libre"', "אבגד"),
+          document.fonts.load('400 36px "Assistant"', "אבגד"),
+          document.fonts.load('700 36px "Assistant"', "אבגד 0123,."),
+          document.fonts.load('700 30px "JetBrains Mono"', "EZ.Path.AI 01"),
         ])
           .then(() => document.fonts.ready)
           .then(build, build);
