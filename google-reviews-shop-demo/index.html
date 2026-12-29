@@ -202,8 +202,6 @@
         overflow: hidden;
       }
       /* Screens that are not on show are hidden, not only covered. The timeline turns them on. */
-      #scr-lock,
-      #scr-chat,
       #scr-review,
       #scr-chat2,
       #scr-mail {
@@ -264,371 +262,282 @@
         height: 100%;
       }
 
-      /* ---------- Screen 1: order page ---------- */
-      #scr-order {
-        background: var(--gray);
-        color: var(--ink);
-        z-index: 1;
-      }
-      .shop-bar {
+      /* ---------- Scene 1: opening title ---------- */
+      .title {
         position: absolute;
-        left: 0;
-        right: 0;
-        top: 100px;
-        height: 116px;
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        padding: 0 36px 6px;
-        background: var(--white);
-        border-bottom: 2px solid var(--gray-line);
-      }
-      .shop-bar .logo {
-        width: 72px;
-        height: 72px;
-      }
-      .shop-name {
-        flex: 1;
-        font-size: 38px;
-        font-weight: 800;
-        color: var(--navy);
-      }
-      .shop-bar svg.i {
-        width: 46px;
-        height: 46px;
-        color: var(--navy);
-      }
-      .od-wrap {
-        position: absolute;
-        left: 32px;
-        right: 32px;
-        top: 252px;
+        left: 50px;
+        right: 50px;
+        top: 0;
+        bottom: 0;
         display: flex;
         flex-direction: column;
-        gap: 30px;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
       }
-      .od-title {
-        font-size: 50px;
+      .title-main {
+        font-size: 88px;
         font-weight: 800;
-        color: var(--navy);
-        line-height: 1.2;
+        line-height: 1.25;
+        letter-spacing: -0.5px;
       }
-      .od-sub {
-        margin-top: 6px;
-        font-size: 31px;
+      .title-main span {
+        display: block;
+        opacity: 0;
+      }
+      .title-stars {
+        display: flex;
+        gap: 16px;
+        margin-top: 64px;
+        direction: ltr;
+      }
+      .title-stars svg {
+        width: 76px;
+        height: 76px;
+        fill: var(--star);
+        stroke: none;
+      }
+
+      /* ---------- Scene 2: a new order, then the parcel has arrived ---------- */
+      .ocard {
+        position: absolute;
+        left: 120px;
+        right: 120px;
+        top: 370px;
+        padding: 44px 44px 40px;
+        border-radius: 48px;
+        background: var(--white);
+        color: var(--ink);
+        box-shadow: 0 40px 90px rgba(0, 6, 14, 0.45);
+        transform-origin: 50% 55%;
+      }
+      .oc-head {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding-bottom: 32px;
+        border-bottom: 3px solid var(--gray);
+      }
+      .oc-head .logo {
+        width: 104px;
+        height: 104px;
+      }
+      .oc-title {
+        font-size: 60px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: var(--navy);
+      }
+      .oc-sub {
+        margin-top: 4px;
+        font-size: 36px;
         font-weight: 500;
         color: var(--muted);
       }
-      .od-card {
-        background: var(--white);
-        border-radius: 34px;
-        padding: 34px 32px;
-        box-shadow: 0 8px 22px rgba(11, 42, 74, 0.08);
+      .oc-who {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin: 32px 0 30px;
+        font-size: 46px;
+        font-weight: 700;
+      }
+      .oc-av {
+        width: 92px;
+        height: 92px;
+        flex: none;
+        border-radius: 50%;
+        background: var(--navy-soft);
+        color: var(--white);
+        font-size: 46px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
       .od-item {
         display: flex;
         align-items: center;
-        gap: 22px;
+        gap: 26px;
+        padding-top: 28px;
+        border-top: 3px solid var(--gray);
       }
       .od-item + .od-item {
-        margin-top: 26px;
-        padding-top: 26px;
-        border-top: 2px solid var(--gray);
+        margin-top: 28px;
       }
       .od-thumb {
-        width: 124px;
-        height: 124px;
+        width: 132px;
+        height: 132px;
         flex: none;
-        border-radius: 26px;
+        border-radius: 30px;
         background: var(--teal-pale);
         display: flex;
         align-items: center;
         justify-content: center;
       }
       .od-thumb svg {
-        width: 66px;
-        height: 66px;
+        width: 72px;
+        height: 72px;
         color: var(--teal-dark);
         stroke-width: 1.8;
       }
       .od-iname {
-        font-size: 35px;
+        font-size: 42px;
         font-weight: 700;
         line-height: 1.2;
       }
       .od-iqty {
         margin-top: 6px;
-        font-size: 28px;
+        font-size: 32px;
         color: var(--muted);
       }
       .od-price {
         margin-inline-start: auto;
-        font-size: 34px;
+        font-size: 40px;
         font-weight: 700;
         white-space: nowrap;
       }
       .od-total {
         display: flex;
         justify-content: space-between;
-        margin-top: 28px;
-        padding-top: 26px;
-        border-top: 2px solid var(--gray-line);
-        font-size: 38px;
+        margin-top: 30px;
+        padding-top: 28px;
+        border-top: 3px solid var(--gray-line);
+        font-size: 46px;
         font-weight: 800;
         color: var(--navy);
       }
-      .st-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .st-lbl {
-        font-size: 34px;
-        font-weight: 700;
-        color: var(--muted);
-      }
-      .st-pills {
-        display: grid;
-      }
-      .st-pill {
-        grid-area: 1 / 1;
-        justify-self: end;
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        height: 76px;
-        padding: 0 34px;
-        border-radius: 38px;
-        font-size: 38px;
-        font-weight: 800;
-        white-space: nowrap;
-      }
-      .st-pill svg {
-        width: 34px;
-        height: 34px;
-        stroke-width: 2.8;
-      }
-      #pill-a {
-        background: #e3e9ef;
-        color: #4a5866;
-      }
-      #pill-b {
-        background: var(--teal-dark);
-        color: var(--white);
+      .pkg {
+        position: absolute;
+        left: 50%;
+        top: 560px;
+        width: 520px;
+        height: 520px;
+        margin-left: -260px;
         opacity: 0;
       }
-      .track {
-        position: relative;
-        margin-top: 40px;
-        display: flex;
-        justify-content: space-between;
-      }
-      .track-line,
-      .track-fill {
+      .pkg-box {
         position: absolute;
-        left: 80px;
-        right: 80px;
-        top: 34px;
-        height: 7px;
-        border-radius: 3px;
-        background: #dfe5ec;
+        inset: 0;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--navy);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 40px 90px rgba(0, 6, 14, 0.45);
       }
-      .track-fill {
+      .pkg-box svg {
+        width: 270px;
+        height: 270px;
+        stroke-width: 1.3;
+      }
+      .pkg-ok {
+        position: absolute;
+        right: 6px;
+        bottom: 6px;
+        width: 168px;
+        height: 168px;
+        border-radius: 50%;
         background: var(--teal);
-        transform-origin: 100% 50%;
+        color: var(--white);
+        border: 10px solid var(--navy);
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
-      .tstep {
-        position: relative;
-        width: 160px;
+      .pkg-ok svg {
+        width: 92px;
+        height: 92px;
+        stroke-width: 3;
+      }
+
+      /* ---------- Scene 7: what the reviews give the shop ---------- */
+      .pf {
+        position: absolute;
+        left: 150px;
+        right: 150px;
+        top: 270px;
+        padding: 46px 40px 48px;
+        border-radius: 48px;
+        background: var(--white);
+        color: var(--ink);
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 12px;
-        font-size: 30px;
-        font-weight: 700;
-        color: var(--muted);
-      }
-      .tdot {
-        width: 74px;
-        height: 74px;
-        border-radius: 50%;
-        background: #dfe5ec;
-        color: #7c8997;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .tdot svg {
-        width: 42px;
-        height: 42px;
-        stroke-width: 2.2;
-      }
-      .tstep.done {
-        color: var(--teal-dark);
-      }
-      .tstep.done .tdot {
-        background: var(--teal);
-        color: var(--white);
-      }
-
-      /* ---------- Screen 2: calendar on the lock screen ---------- */
-      #scr-lock {
-        background: linear-gradient(180deg, #1a4675 0%, #0f3359 46%, #0b2a4a 100%);
-        color: var(--white);
-        z-index: 2;
-      }
-      .cal {
-        position: absolute;
-        left: 40px;
-        right: 40px;
-        top: 150px;
-        padding: 30px 26px 22px;
-        border-radius: 40px;
-        background: var(--white);
-        color: var(--ink);
-        box-shadow: 0 22px 54px rgba(0, 8, 20, 0.38);
-      }
-      .cal-head {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 0 14px 18px;
-        font-size: 38px;
-        font-weight: 800;
-        color: var(--navy);
-      }
-      .cal-head svg {
-        width: 42px;
-        height: 42px;
-        color: var(--teal-dark);
-      }
-      .cal-grid {
-        display: grid;
-        grid-template-columns: repeat(7, 1fr);
-        row-gap: 6px;
-      }
-      .cal-dow {
-        padding-bottom: 8px;
         text-align: center;
-        font-size: 26px;
-        font-weight: 700;
-        color: var(--muted);
+        box-shadow: 0 40px 90px rgba(0, 6, 14, 0.45);
       }
-      .cal-day {
-        position: relative;
-        height: 88px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 35px;
-        font-weight: 600;
-        color: var(--ink);
+      .pf .logo {
+        width: 150px;
+        height: 150px;
       }
-      .cal-day.old {
-        color: #a3aeb9;
-      }
-      .cal-day span {
-        position: relative;
-        z-index: 1;
-      }
-      .cal-day .mark,
-      .cal-day .hl {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 80px;
-        height: 80px;
-        margin: -40px 0 0 -40px;
-        border-radius: 50%;
-        opacity: 0;
-      }
-      .cal-day .mark {
-        background: var(--teal-pale);
-        border: 4px solid var(--teal);
-      }
-      .cal-day .hl {
-        background: var(--teal);
-      }
-      .cal-day .pk {
-        position: absolute;
-        left: 50%;
-        top: -12px;
-        width: 40px;
-        height: 40px;
-        margin-left: 10px;
-        border-radius: 50%;
-        background: var(--navy);
-        color: var(--white);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        z-index: 2;
-      }
-      .cal-day .pk svg {
-        width: 24px;
-        height: 24px;
-        stroke-width: 2.2;
-      }
-      .notif {
-        position: absolute;
-        left: 34px;
-        right: 34px;
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        padding: 24px 26px;
-        border-radius: 36px;
-        background: rgba(255, 255, 255, 0.97);
-        color: var(--ink);
-        box-shadow: 0 18px 44px rgba(0, 8, 20, 0.36);
-        opacity: 0;
-      }
-      #notif1 {
-        top: 838px;
-      }
-      #notif2 {
-        top: 1016px;
-      }
-      .notif .logo {
-        width: 88px;
-        height: 88px;
-      }
-      .nt-main {
-        flex: 1;
-        min-width: 0;
-      }
-      .nt-app {
-        display: flex;
-        justify-content: space-between;
-        font-size: 26px;
-        font-weight: 700;
-        color: var(--muted);
-      }
-      .nt-app span + span {
-        font-weight: 500;
-      }
-      .nt-txt {
-        margin-top: 2px;
-        font-size: 34px;
-        font-weight: 700;
-        line-height: 1.25;
+      .pf-name {
+        margin-top: 22px;
+        font-size: 64px;
+        font-weight: 800;
+        line-height: 1.15;
         color: var(--navy);
       }
-      .nt-ic {
-        width: 72px;
-        height: 72px;
+      .pf-sub {
+        margin-top: 4px;
+        font-size: 36px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .pf-stars {
+        display: flex;
+        gap: 16px;
+        margin-top: 30px;
+        direction: ltr;
+      }
+      .pf-stars svg {
+        width: 92px;
+        height: 92px;
+        fill: var(--star);
+        stroke: none;
+      }
+      .vals {
+        position: absolute;
+        left: 60px;
+        right: 60px;
+        top: 880px;
+        display: flex;
+        flex-direction: column;
+        gap: 34px;
+      }
+      .val {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        min-height: 216px;
+        padding: 30px 34px;
+        border-radius: 40px;
+        background: rgba(255, 255, 255, 0.08);
+        opacity: 0;
+      }
+      .val-ic {
+        width: 124px;
+        height: 124px;
         flex: none;
         border-radius: 50%;
-        background: var(--teal-pale);
-        color: var(--teal-dark);
+        background: var(--teal);
+        color: var(--white);
         display: flex;
         align-items: center;
         justify-content: center;
       }
-      .nt-ic svg {
-        width: 40px;
-        height: 40px;
+      .val-ic svg {
+        width: 66px;
+        height: 66px;
+        stroke-width: 2.2;
+      }
+      .val-tx {
+        flex: 1;
+        font-size: 50px;
+        font-weight: 700;
+        line-height: 1.26;
+        text-wrap: balance;
       }
 
       /* ---------- Screens 3 and 5: chat ---------- */
@@ -710,15 +619,6 @@
         color: var(--muted);
         font-size: 24px;
         font-weight: 700;
-      }
-      .date-chip.stack {
-        display: inline-grid;
-        opacity: 0;
-      }
-      .date-chip.stack span {
-        grid-area: 1 / 1;
-        text-align: center;
-        opacity: 0;
       }
       .msg-in {
         position: relative;
@@ -1182,7 +1082,7 @@
         z-index: 49;
       }
 
-      /* ---------- Scene 7: end ---------- */
+      /* ---------- Scene 8: end ---------- */
       .end {
         position: absolute;
         left: 50px;
@@ -1231,15 +1131,58 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="55" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59" data-width="1080" data-height="1920">
       <!-- Persistent background -->
       <div id="bg" data-layout-allow-overflow>
         <div class="glow" id="glow-a"></div>
         <div class="glow" id="glow-b"></div>
       </div>
 
-      <!-- Scenes 1 to 6: one phone, six screens (0 to 48.3) -->
-      <section id="sp" class="scene clip" dir="rtl" lang="he" data-start="0" data-duration="48.3" data-track-index="1">
+      <!-- Scene 1: opening title (0 to 3) -->
+      <section id="s0" class="scene clip" dir="rtl" lang="he" data-start="0" data-duration="3.2" data-track-index="2">
+        <div class="title" id="title">
+          <div class="title-main"><span id="tt1">ככה לקוחות שלך</span><span id="tt2">הופכים לביקורות בגוגל</span></div>
+          <div class="title-stars" id="title-stars"></div>
+        </div>
+      </section>
+
+      <!-- Scene 2: a new order, and the parcel has arrived (3 to 8) -->
+      <section id="sa" class="scene clip" dir="rtl" lang="he" data-start="2.9" data-duration="5.4" data-track-index="3">
+        <div class="ocard" id="ocard">
+          <div class="oc-head">
+            <div class="logo" data-logo></div>
+            <div>
+              <div class="oc-title">הזמנה חדשה</div>
+              <div class="oc-sub">בית הלבנה</div>
+            </div>
+          </div>
+          <div class="oc-who"><div class="oc-av">נ</div><span>נועה</span></div>
+          <div class="od-item">
+            <div class="od-thumb"><i class="ic" data-icon="bed-double"></i></div>
+            <div>
+              <div class="od-iname">סט מצעים מכותנה</div>
+              <div class="od-iqty">כמות: 1</div>
+            </div>
+            <div class="od-price"><bdi dir="ltr">289</bdi> ₪</div>
+          </div>
+          <div class="od-item">
+            <div class="od-thumb"><i class="ic" data-icon="lamp"></i></div>
+            <div>
+              <div class="od-iname">מנורת לילה</div>
+              <div class="od-iqty">כמות: 1</div>
+            </div>
+            <div class="od-price"><bdi dir="ltr">159</bdi> ₪</div>
+          </div>
+          <div class="od-total"><span>סה״כ</span><span><bdi dir="ltr">448</bdi> ₪</span></div>
+        </div>
+        <div class="pkg" id="pkg">
+          <div class="pkg-box"><i class="ic" data-icon="package"></i></div>
+          <div class="pkg-ok" id="pkg-ok"><i class="ic" data-icon="check"></i></div>
+        </div>
+      </section>
+
+      <!-- Scenes 3 to 6: one phone, four screens (7.4 to 43.2) -->
+      <section id="sp" class="scene clip" dir="rtl" lang="he" data-start="7.4" data-duration="35.8" data-track-index="1">
         <div class="who" id="who1"><div class="who-in"><i class="ic" data-icon="smartphone"></i><span>הטלפון של נועה</span></div></div>
         <div class="who" id="who2"><div class="who-in"><i class="ic" data-icon="smartphone"></i><span>הטלפון של דני</span></div></div>
         <div class="who" id="who3"><div class="who-in"><i class="ic" data-icon="mail"></i><span>המייל של יעל, בעלת החנות</span></div></div>
@@ -1248,87 +1191,6 @@
           <div class="ph-body"></div>
           <div class="ph-screen" id="ph-screen">
             <div class="ph-island"></div>
-
-            <!-- Screen 1: the order in the shop -->
-            <div class="scr" id="scr-order" data-layout-allow-overlap>
-              <div class="status">
-                <span>10:24</span>
-                <span class="sys"><span class="sig"><i style="height: 8px"></i><i style="height: 12px"></i><i style="height: 16px"></i><i style="height: 21px"></i></span><span class="batt"><i></i></span></span>
-              </div>
-              <div class="shop-bar">
-                <div class="logo" data-logo></div>
-                <div class="shop-name">בית הלבנה</div>
-                <i class="ic" data-icon="shopping-bag"></i>
-              </div>
-              <div class="od-wrap">
-                <div id="od-top">
-                  <div class="od-title">ההזמנה של נועה</div>
-                  <div class="od-sub">הזמנה מספר <bdi dir="ltr">1042</bdi></div>
-                </div>
-                <div class="od-card" id="od-status">
-                  <div class="st-head">
-                    <div class="st-lbl">סטטוס ההזמנה</div>
-                    <div class="st-pills">
-                      <div class="st-pill" id="pill-a">בהכנה</div>
-                      <div class="st-pill" id="pill-b"><i class="ic" data-icon="check"></i><span>נשלחה</span></div>
-                    </div>
-                  </div>
-                  <div class="track">
-                    <div class="track-line"></div>
-                    <div class="track-fill" id="track-fill"></div>
-                    <div class="tstep done"><div class="tdot"><i class="ic" data-icon="check"></i></div><span>התקבלה</span></div>
-                    <div class="tstep" id="ts2"><div class="tdot" id="td2"><i class="ic" data-icon="truck"></i></div><span>נשלחה</span></div>
-                    <div class="tstep"><div class="tdot"><i class="ic" data-icon="package"></i></div><span>הגיעה</span></div>
-                  </div>
-                </div>
-                <div class="od-card" id="od-items">
-                  <div class="od-item">
-                    <div class="od-thumb"><i class="ic" data-icon="bed-double"></i></div>
-                    <div>
-                      <div class="od-iname">סט מצעים מכותנה</div>
-                      <div class="od-iqty">כמות: 1</div>
-                    </div>
-                    <div class="od-price"><bdi dir="ltr">289</bdi> ₪</div>
-                  </div>
-                  <div class="od-item">
-                    <div class="od-thumb"><i class="ic" data-icon="lamp"></i></div>
-                    <div>
-                      <div class="od-iname">מנורת לילה</div>
-                      <div class="od-iqty">כמות: 1</div>
-                    </div>
-                    <div class="od-price"><bdi dir="ltr">159</bdi> ₪</div>
-                  </div>
-                  <div class="od-total"><span>סה״כ</span><span><bdi dir="ltr">448</bdi> ₪</span></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Screen 2: days pass, the parcel arrives -->
-            <div class="scr" id="scr-lock" data-layout-allow-overlap>
-              <div class="status">
-                <span>10:24</span>
-                <span class="sys"><span class="sig"><i style="height: 8px"></i><i style="height: 12px"></i><i style="height: 16px"></i><i style="height: 21px"></i></span><span class="batt"><i></i></span></span>
-              </div>
-              <div class="cal" id="cal">
-                <div class="cal-head"><i class="ic" data-icon="calendar-days"></i><span>לוח שנה</span></div>
-                <div class="cal-grid" id="cal-grid"></div>
-              </div>
-              <div class="notif" id="notif1">
-                <div class="logo" data-logo></div>
-                <div class="nt-main">
-                  <div class="nt-app"><span>בית הלבנה</span></div>
-                  <div class="nt-txt">ההזמנה שלך הגיעה</div>
-                </div>
-                <div class="nt-ic"><i class="ic" data-icon="package-check"></i></div>
-              </div>
-              <div class="notif" id="notif2">
-                <div class="logo" data-logo></div>
-                <div class="nt-main">
-                  <div class="nt-app"><span>בית הלבנה</span><span>הודעה חדשה</span></div>
-                  <div class="nt-txt">היי נועה, כאן יעל מבית הלבנה.</div>
-                </div>
-              </div>
-            </div>
 
             <!-- Screen 3: the message Noa gets -->
             <div class="scr scr-chat" id="scr-chat" data-layout-allow-overlap>
@@ -1410,7 +1272,6 @@
               </div>
               <div class="chat-body" id="chat-body2">
                 <div class="chat-scroll" id="chat-scroll2">
-                  <div class="date-chip">יום ראשון</div>
                   <div class="msg-in" id="msgd1">
                     <div class="bubble">
                       <p>היי דני, כאן יעל מבית הלבנה.</p>
@@ -1419,7 +1280,6 @@
                     </div>
                     <div class="cta"><i class="ic" data-icon="external-link"></i><span>לכתיבת ביקורת</span></div>
                   </div>
-                  <div class="date-chip stack" id="chip2"><span id="dc0">יום שני</span><span id="dc1">יום שלישי</span><span id="dc2">יום רביעי</span></div>
                   <div class="msg-in" id="msgd2">
                     <div class="bubble">
                       <p>היי דני, רק תזכורת קטנה. אם יש לך דקה, נשמח אם תוכל לכתוב לנו כמה מילים בגוגל.</p>
@@ -1466,8 +1326,23 @@
         </div>
       </section>
 
-      <!-- Scene 7: end (48 to 55) -->
-      <section id="s7" class="scene clip" dir="rtl" lang="he" data-start="47.9" data-duration="7.1" data-track-index="2">
+      <!-- Scene 7: what the reviews give the shop (43 to 53) -->
+      <section id="sv" class="scene clip" dir="rtl" lang="he" data-start="42.9" data-duration="10.3" data-track-index="2">
+        <div class="pf" id="pf">
+          <div class="logo" data-logo></div>
+          <div class="pf-name">בית הלבנה</div>
+          <div class="pf-sub">חנות אונליין</div>
+          <div class="pf-stars" id="pf-stars"></div>
+        </div>
+        <div class="vals">
+          <div class="val" id="val1"><div class="val-ic"><i class="ic" data-icon="shield-check"></i></div><div class="val-tx">יותר אמינות, לקוחות חדשים רואים שאחרים קנו והיו מרוצים</div></div>
+          <div class="val" id="val2"><div class="val-ic"><i class="ic" data-icon="map-pin"></i></div><div class="val-tx">עוזר לחנות לעלות בתוצאות המקומיות בגוגל ובמפות</div></div>
+          <div class="val" id="val3"><div class="val-ic"><i class="ic" data-icon="shopping-bag"></i></div><div class="val-tx">ובסוף, יותר אנשים בוחרים לקנות אצלך</div></div>
+        </div>
+      </section>
+
+      <!-- Scene 8: end (53 to 59) -->
+      <section id="s7" class="scene clip" dir="rtl" lang="he" data-start="52.9" data-duration="6.1" data-track-index="3">
         <div class="end" id="end">
           <div class="end-main"><span id="end-l1">הכל עובד מאחורי הקלעים,</span><span id="end-l2">בלי שאתה צריך לעשות כלום</span></div>
           <div class="end-rule" id="end-rule"></div>
@@ -1476,22 +1351,19 @@
       </section>
 
       <!-- Captions (each one is its own clip) -->
-      <div class="cap clip" id="cap1" data-start="0.8" data-duration="5" data-track-index="5">
-        <div class="cap-inner" dir="rtl" lang="he">לקוחה הזמינה בחנות שלך</div>
+      <div class="cap clip" id="cap1" data-start="3.2" data-duration="4.9" data-track-index="5">
+        <div class="cap-inner" dir="rtl" lang="he">לקוחה קנתה אצלך, וההזמנה הגיעה אליה</div>
       </div>
-      <div class="cap clip" id="cap2" data-start="6.2" data-duration="4.8" data-track-index="5">
-        <div class="cap-inner" dir="rtl" lang="he">כמה ימים אחרי שההזמנה מגיעה..</div>
-      </div>
-      <div class="cap clip" id="cap3" data-start="12.1" data-duration="9.7" data-track-index="5">
+      <div class="cap clip" id="cap3" data-start="8.9" data-duration="9.9" data-track-index="5">
         <div class="cap-inner" dir="rtl" lang="he">היא מקבלת הודעה אישית בוואטסאפ, בשם שלך ושל החנות</div>
       </div>
-      <div class="cap clip" id="cap4" data-start="22.8" data-duration="8" data-track-index="5">
+      <div class="cap clip" id="cap4" data-start="19.8" data-duration="8" data-track-index="5">
         <div class="cap-inner" dir="rtl" lang="he">לוחצת, ומגיעה ישר לכתיבת ביקורת בגוגל</div>
       </div>
-      <div class="cap clip" id="cap5" data-start="31.6" data-duration="9.2" data-track-index="5">
+      <div class="cap clip" id="cap5" data-start="28.6" data-duration="9.2" data-track-index="5">
         <div class="cap-inner" dir="rtl" lang="he">מי שלא לחץ מקבל תזכורת אחת, ולא יותר</div>
       </div>
-      <div class="cap clip" id="cap6" data-start="41.8" data-duration="6" data-track-index="5">
+      <div class="cap clip" id="cap6" data-start="38.6" data-duration="4.3" data-track-index="5">
         <div class="cap-inner" dir="rtl" lang="he">אפשר גם לקבל תמונה מוכנה לאינסטגרם ולפייסבוק</div>
       </div>
 
@@ -1503,18 +1375,20 @@
       <div class="ripple" id="rp4"></div>
 
       <!-- Audio. Track 10: music bed. Track 11: message sounds. Track 12: taps. -->
-      <audio id="music" src="assets/audio/music.mp3" data-start="0" data-duration="55" data-track-index="10" data-volume="1"></audio>
-      <audio id="sfx-pop-1" src="assets/audio/pop.mp3" data-start="3.4" data-duration="0.72" data-track-index="11" data-volume="0.18"></audio>
-      <audio id="sfx-pop-2" src="assets/audio/pop.mp3" data-start="7.4" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
-      <audio id="sfx-pop-3" src="assets/audio/pop.mp3" data-start="10.3" data-duration="0.72" data-track-index="11" data-volume="0.22"></audio>
-      <audio id="sfx-pop-4" src="assets/audio/pop.mp3" data-start="11.65" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
-      <audio id="sfx-tap-1" src="assets/audio/click-soft.mp3" data-start="22.9" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="sfx-tap-2" src="assets/audio/click-soft.mp3" data-start="24.7" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="sfx-tap-4" src="assets/audio/click-soft.mp3" data-start="25.8" data-duration="0.37" data-track-index="12" data-volume="0.32"></audio>
-      <audio id="sfx-tap-3" src="assets/audio/click-soft.mp3" data-start="28.5" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="sfx-pop-5" src="assets/audio/pop.mp3" data-start="28.85" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
-      <audio id="sfx-pop-6" src="assets/audio/pop.mp3" data-start="35.7" data-duration="0.72" data-track-index="11" data-volume="0.22"></audio>
-      <audio id="sfx-pop-7" src="assets/audio/pop.mp3" data-start="42.05" data-duration="0.72" data-track-index="11" data-volume="0.18"></audio>
+      <audio id="music" src="assets/audio/music.mp3" data-start="0" data-duration="59" data-track-index="10" data-volume="1"></audio>
+      <audio id="sfx-pop-1" src="assets/audio/pop.mp3" data-start="3.15" data-duration="0.72" data-track-index="11" data-volume="0.18"></audio>
+      <audio id="sfx-pop-2" src="assets/audio/pop.mp3" data-start="5.75" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
+      <audio id="sfx-pop-4" src="assets/audio/pop.mp3" data-start="8.35" data-duration="0.72" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="sfx-tap-1" src="assets/audio/click-soft.mp3" data-start="19.9" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="sfx-tap-2" src="assets/audio/click-soft.mp3" data-start="21.7" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="sfx-tap-4" src="assets/audio/click-soft.mp3" data-start="22.8" data-duration="0.37" data-track-index="12" data-volume="0.32"></audio>
+      <audio id="sfx-tap-3" src="assets/audio/click-soft.mp3" data-start="25.5" data-duration="0.37" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="sfx-pop-5" src="assets/audio/pop.mp3" data-start="25.85" data-duration="0.72" data-track-index="11" data-volume="0.2"></audio>
+      <audio id="sfx-pop-6" src="assets/audio/pop.mp3" data-start="31.6" data-duration="0.72" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="sfx-pop-7" src="assets/audio/pop.mp3" data-start="38.85" data-duration="0.72" data-track-index="11" data-volume="0.18"></audio>
+      <audio id="sfx-pop-8" src="assets/audio/pop.mp3" data-start="44.2" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-9" src="assets/audio/pop.mp3" data-start="46.8" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
+      <audio id="sfx-pop-10" src="assets/audio/pop.mp3" data-start="49.4" data-duration="0.72" data-track-index="11" data-volume="0.16"></audio>
     </div>
 
     <script>
@@ -1530,15 +1404,14 @@
           x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
           "shopping-bag": '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
           package: '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/>',
-          "package-check": '<path d="m16 16 2 2 4-4"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/>',
-          truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
-          "calendar-days": '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
           "external-link": '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
           mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
           download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
           "bed-double": '<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
           lamp: '<path d="M8 2h8l4 10H4L8 2Z"/><path d="M12 12v6"/><path d="M8 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H8Z"/>',
           smartphone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+          "shield-check": '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+          "map-pin": '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
         };
         const svg = (name, cls) =>
           '<svg viewBox="0 0 24 24" class="i' + (cls ? " " + cls : "") + '" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + "</svg>";
@@ -1576,20 +1449,8 @@
         for (let i = 0; i < 5; i++) h += svg("star");
         $("done-stars").innerHTML = h;
         $("post-stars").innerHTML = h;
-
-        // Calendar: one month, Sunday on the right. The order arrives on the 13th, the message goes out on the 16th.
-        const DOW = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"];
-        h = "";
-        DOW.forEach((d) => (h += '<div class="cal-dow">' + d + "</div>"));
-        h += "<div></div><div></div><div></div>";
-        for (let d = 1; d <= 30; d++) {
-          h +=
-            '<div class="cal-day' + (d < 12 ? " old" : "") + '" id="cd' + d + '"><span>' + d + "</span>" +
-            (d === 13 ? '<div class="mark" id="cd-mark"></div><div class="pk" id="cd-pk">' + svg("package") + "</div>" : "") +
-            (d >= 12 && d <= 16 ? '<div class="hl" id="hl' + d + '"></div>' : "") +
-            "</div>";
-        }
-        $("cal-grid").innerHTML = h;
+        $("title-stars").innerHTML = h;
+        $("pf-stars").innerHTML = h;
 
         // ------------------------------------------------------------------
         // Layout helpers (offset based, unaffected by transforms or preview scaling)
@@ -1624,7 +1485,6 @@
           const CTA_DX = 205,
             POST_DX = 150;
           const overflow2 = Math.max(0, $("chat-scroll2").offsetHeight - $("chat-body2").offsetHeight);
-          const lineW = $("track-fill").offsetWidth;
 
           const fingerTo = (p, dx, dy) => ({ x: p.cx - TIP_X + (dx || 0), y: p.cy - TIP_Y + (dy || 0) });
           function tap(t, rippleId, p, dx, dy) {
@@ -1668,147 +1528,120 @@
           }
 
           // ---------------- Background ambient drift ----------------
-          tl.fromTo("#glow-a", { x: 0, y: 0 }, { x: 160, y: 120, duration: 27.5, ease: "sine.inOut" }, 0);
-          tl.to("#glow-a", { x: 40, y: 260, duration: 27.5, ease: "sine.inOut" }, 27.5);
-          tl.fromTo("#glow-b", { x: 0, y: 0 }, { x: -220, y: -160, duration: 27.5, ease: "sine.inOut" }, 0);
-          tl.to("#glow-b", { x: -60, y: -380, duration: 27.5, ease: "sine.inOut" }, 27.5);
+          tl.fromTo("#glow-a", { x: 0, y: 0 }, { x: 160, y: 120, duration: 29.5, ease: "sine.inOut" }, 0);
+          tl.to("#glow-a", { x: 40, y: 260, duration: 29.5, ease: "sine.inOut" }, 29.5);
+          tl.fromTo("#glow-b", { x: 0, y: 0 }, { x: -220, y: -160, duration: 29.5, ease: "sine.inOut" }, 0);
+          tl.to("#glow-b", { x: -60, y: -380, duration: 29.5, ease: "sine.inOut" }, 29.5);
 
-          // ---------------- Scene 1 (0 to 6): the order ----------------
-          tl.fromTo("#phone", { y: 1560, scale: 0.94 }, { y: 0, scale: 1, duration: 1, ease: "power3.out" }, 0.15);
-          whoIn("who1", 0.85, 30.5);
-          capIn("cap1", 0.9, 5.45);
-          tl.fromTo("#od-top", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.75);
-          tl.fromTo("#od-items", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 1.15);
-          tl.fromTo("#od-status", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.95);
-          // status changes to "נשלחה"
-          tl.to("#od-status", { scale: 1.03, duration: 0.25, ease: "power2.out" }, 3.15);
-          tl.to("#od-status", { scale: 1, duration: 0.45, ease: "power2.inOut" }, 3.9);
-          tl.to("#pill-a", { opacity: 0, scale: 0.8, duration: 0.18, ease: "power2.in" }, 3.3);
-          tl.fromTo("#pill-b", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 3.42);
-          tl.fromTo("#track-fill", { scaleX: 0 }, { scaleX: 0.5, duration: 0.6, ease: "power2.inOut" }, 3.3);
-          tl.to("#td2", { backgroundColor: "#12b5a6", color: "#ffffff", duration: 0.2, ease: "none" }, 3.82);
-          tl.to("#ts2", { color: "#0b7f75", duration: 0.2, ease: "none" }, 3.82);
-          tl.fromTo("#td2", { scale: 1 }, { scale: 1.22, duration: 0.18, ease: "power2.out" }, 3.82);
-          tl.to("#td2", { scale: 1, duration: 0.35, ease: "back.out(2)" }, 4.0);
+          // ---------------- Scene 1 (0 to 3): opening title ----------------
+          tl.fromTo("#tt1", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+          tl.fromTo("#tt2", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.55);
+          tl.fromTo("#title-stars svg", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)", stagger: 0.07 }, 1.0);
+          tl.to("#title", { opacity: 0, y: -40, duration: 0.35, ease: "power2.in" }, 2.75);
 
-          // ---------------- Scene 2 (6 to 11): days pass, the parcel arrives ----------------
-          tl.fromTo("#scr-lock", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45, ease: "power1.inOut" }, 5.85);
-          tl.set("#scr-order", { visibility: "hidden" }, 6.32);
-          tl.fromTo("#cal", { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 6.0);
-          capIn("cap2", 6.4, 10.65);
-          const dayOn = (d, t) => {
-            tl.fromTo("#hl" + d, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, t);
-            tl.to("#cd" + d, { color: "#ffffff", fontWeight: 800, duration: 0.12, ease: "none" }, t + 0.04);
-          };
-          const dayOff = (d, t, color) => {
-            tl.to("#hl" + d, { opacity: 0, scale: 0.7, duration: 0.2, ease: "power2.in" }, t);
-            tl.to("#cd" + d, { color: color || "#a3aeb9", duration: 0.12, ease: "none" }, t + 0.04);
-          };
-          dayOn(12, 6.55);
-          dayOff(12, 7.2);
-          dayOn(13, 7.25);
-          // the parcel arrives on the 13th
-          tl.fromTo("#cd-pk", { opacity: 0, scale: 0, y: -30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(2.2)" }, 7.4);
-          pop("#notif1", 7.45, { from: 0.9, y: -30, d: 0.5 });
-          tl.set("#cd-mark", { opacity: 1 }, 7.6);
-          dayOff(13, 8.55, "#0b7f75");
-          dayOn(14, 8.6);
-          dayOff(14, 9.15);
-          dayOn(15, 9.2);
-          dayOff(15, 9.75);
-          dayOn(16, 9.8);
-          // a message comes in
-          pop("#notif2", 10.35, { from: 0.9, y: -30, d: 0.5 });
+          // ---------------- Scene 2 (3 to 8): a new order, and the parcel has arrived ----------------
+          tl.fromTo("#ocard", { opacity: 0, y: 90, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 3.05);
+          capIn("cap1", 3.35, 7.25);
+          // the order turns into a parcel that has arrived
+          tl.to("#ocard", { opacity: 0, scale: 0.5, y: 60, duration: 0.5, ease: "power2.in" }, 5.1);
+          tl.fromTo("#pkg", { opacity: 0, scale: 0.5, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.5)" }, 5.35);
+          tl.fromTo("#pkg-ok", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.4)" }, 5.8);
+          tl.to("#pkg", { y: -14, duration: 1.1, ease: "sine.inOut" }, 6.2);
+          tl.to("#pkg", { opacity: 0, scale: 0.6, y: -120, duration: 0.4, ease: "power2.in" }, 7.25);
 
-          // ---------------- Scene 3 (11 to 22): the message ----------------
-          tl.set("#scr-chat", { visibility: "visible" }, 11.04);
-          tl.fromTo("#scr-chat", { y: SCREEN_H }, { y: 0, duration: 0.55, ease: "power3.out" }, 11.05);
-          tl.set("#scr-lock", { visibility: "hidden" }, 11.62);
-          pop("#msg1 .bubble", 11.65, { from: 0.82, d: 0.45 });
-          tl.fromTo("#cta1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 12.0);
-          capIn("cap3", 12.3, 21.45);
-          tl.to("#cta1", { scale: 1.035, duration: 0.5, ease: "sine.inOut", repeat: 3, yoyo: true }, 18.6);
+          // ---------------- Scene 3 (8 to 19): the message ----------------
+          tl.fromTo("#phone", { y: 1560, scale: 0.94 }, { y: 0, scale: 1, duration: 0.75, ease: "power3.out" }, 7.55);
+          whoIn("who1", 8.0, 27.5);
+          pop("#msg1 .bubble", 8.35, { from: 0.82, d: 0.45 });
+          tl.fromTo("#cta1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 8.7);
+          capIn("cap3", 9.1, 18.45);
+          tl.to("#cta1", { scale: 1.035, duration: 0.5, ease: "sine.inOut", repeat: 3, yoyo: true }, 15.6);
 
-          // ---------------- Scene 4 (22 to 31): tap, stars, a few words, publish ----------------
+          // ---------------- Scene 4 (19 to 28): tap, stars, a few words, publish ----------------
           tl.fromTo(
             "#finger",
             { x: 1120, y: fingerTo(P.cta1).y + 160, opacity: 0, scale: 1 },
             { x: fingerTo(P.cta1, CTA_DX).x, y: fingerTo(P.cta1, CTA_DX, 4).y, opacity: 1, duration: 1.0, ease: "power3.out" },
-            21.85,
+            18.85,
           );
-          tap(22.9, "rp1", P.cta1, CTA_DX, 4);
-          tl.to("#cta1", { backgroundColor: "#d8f3ef", duration: 0.12, ease: "none" }, 22.98);
-          capIn("cap4", 23.0, 30.45);
-          tl.set("#scr-review", { visibility: "visible" }, 23.19);
-          tl.fromTo("#scr-review", { y: SCREEN_H }, { y: 0, duration: 0.6, ease: "power3.out" }, 23.2);
-          tl.set("#scr-chat", { visibility: "hidden" }, 23.82);
-          tl.to("#finger", { x: "+=120", y: "+=220", duration: 0.5, ease: "power2.inOut" }, 23.25);
-          tl.fromTo("#caret", { opacity: 1 }, { opacity: 0, duration: 0.05, ease: "none", repeat: 3, repeatDelay: 0.45, yoyo: true }, 23.6);
+          tap(19.9, "rp1", P.cta1, CTA_DX, 4);
+          tl.to("#cta1", { backgroundColor: "#d8f3ef", duration: 0.12, ease: "none" }, 19.98);
+          capIn("cap4", 20.0, 27.45);
+          tl.set("#scr-review", { visibility: "visible" }, 20.19);
+          tl.fromTo("#scr-review", { y: SCREEN_H }, { y: 0, duration: 0.6, ease: "power3.out" }, 20.2);
+          tl.set("#scr-chat", { visibility: "hidden" }, 20.82);
+          tl.to("#finger", { x: "+=120", y: "+=220", duration: 0.5, ease: "power2.inOut" }, 20.25);
+          tl.fromTo("#caret", { opacity: 1 }, { opacity: 0, duration: 0.05, ease: "none", repeat: 3, repeatDelay: 0.45, yoyo: true }, 20.6);
           // five stars
-          tl.to("#finger", { x: fingerTo(P.star5).x, y: fingerTo(P.star5).y, duration: 0.8, ease: "power3.inOut" }, 23.85);
-          tap(24.7, "rp2", P.star5);
+          tl.to("#finger", { x: fingerTo(P.star5).x, y: fingerTo(P.star5).y, duration: 0.8, ease: "power3.inOut" }, 20.85);
+          tap(21.7, "rp2", P.star5);
           for (let i = 0; i < 5; i++) {
-            tl.to("#rs" + i + " .rs-on", { opacity: 1, duration: 0.12, ease: "none" }, 24.78 + i * 0.09);
-            tl.fromTo("#rs" + i, { scale: 1 }, { scale: 1.25, duration: 0.14, ease: "power2.out" }, 24.78 + i * 0.09);
-            tl.to("#rs" + i, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 24.92 + i * 0.09);
+            tl.to("#rs" + i + " .rs-on", { opacity: 1, duration: 0.12, ease: "none" }, 21.78 + i * 0.09);
+            tl.fromTo("#rs" + i, { scale: 1 }, { scale: 1.25, duration: 0.14, ease: "power2.out" }, 21.78 + i * 0.09);
+            tl.to("#rs" + i, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 21.92 + i * 0.09);
           }
-          tl.to("#rv-post", { backgroundColor: "#0b7f75", color: "#ffffff", duration: 0.3, ease: "power1.out" }, 25.3);
+          tl.to("#rv-post", { backgroundColor: "#0b7f75", color: "#ffffff", duration: 0.3, ease: "power1.out" }, 22.3);
           // a few words in the text field
           const FIELD_DX = 150,
             FIELD_DY = 60;
-          tl.to("#finger", { x: fingerTo(P.field, FIELD_DX).x, y: fingerTo(P.field, FIELD_DX, FIELD_DY).y, duration: 0.55, ease: "power3.inOut" }, 25.2);
-          tap(25.8, "rp4", P.field, FIELD_DX, FIELD_DY);
-          tl.set("#caret", { opacity: 1 }, 25.8);
-          tl.to("#rv-field", { borderColor: "#12b5a6", duration: 0.15, ease: "none" }, 25.86);
-          tl.to("#finger", { x: fingerTo(P.post, POST_DX).x + 40, y: fingerTo(P.post, POST_DX).y - 96, duration: 0.5, ease: "power2.inOut" }, 26.0);
-          TYPED.forEach((el, i) => tl.set(el, { display: "inline" }, 26.1 + i * 0.036));
+          tl.to("#finger", { x: fingerTo(P.field, FIELD_DX).x, y: fingerTo(P.field, FIELD_DX, FIELD_DY).y, duration: 0.55, ease: "power3.inOut" }, 22.2);
+          tap(22.8, "rp4", P.field, FIELD_DX, FIELD_DY);
+          tl.set("#caret", { opacity: 1 }, 22.8);
+          tl.to("#rv-field", { borderColor: "#12b5a6", duration: 0.15, ease: "none" }, 22.86);
+          tl.to("#finger", { x: fingerTo(P.post, POST_DX).x + 40, y: fingerTo(P.post, POST_DX).y - 96, duration: 0.5, ease: "power2.inOut" }, 23.0);
+          TYPED.forEach((el, i) => tl.set(el, { display: "inline" }, 23.1 + i * 0.036));
           // publish
-          tl.to("#finger", { x: fingerTo(P.post, POST_DX).x, y: fingerTo(P.post, POST_DX, 4).y, duration: 0.4, ease: "power3.inOut" }, 28.05);
-          tap(28.5, "rp3", P.post, POST_DX, 4);
-          tl.to("#rv-post", { scale: 0.96, duration: 0.1, ease: "power2.in" }, 28.52);
-          tl.to("#rv-post", { scale: 1, duration: 0.25, ease: "power2.out" }, 28.62);
-          tl.fromTo("#rv-done", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "power1.out" }, 28.8);
-          tl.set("#rv-main", { visibility: "hidden" }, 29.12);
-          tl.fromTo("#done-check", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, 28.85);
-          tl.fromTo("#done-txt", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 29.1);
-          tl.fromTo("#done-stars svg", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", stagger: 0.06 }, 29.25);
-          tl.to("#finger", { x: "+=300", y: "+=160", opacity: 0, duration: 0.55, ease: "power2.in" }, 28.9);
+          tl.to("#finger", { x: fingerTo(P.post, POST_DX).x, y: fingerTo(P.post, POST_DX, 4).y, duration: 0.4, ease: "power3.inOut" }, 25.05);
+          tap(25.5, "rp3", P.post, POST_DX, 4);
+          tl.to("#rv-post", { scale: 0.96, duration: 0.1, ease: "power2.in" }, 25.52);
+          tl.to("#rv-post", { scale: 1, duration: 0.25, ease: "power2.out" }, 25.62);
+          tl.fromTo("#rv-done", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "power1.out" }, 25.8);
+          tl.set("#rv-main", { visibility: "hidden" }, 26.12);
+          tl.fromTo("#done-check", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, 25.85);
+          tl.fromTo("#done-txt", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 26.1);
+          tl.fromTo("#done-stars svg", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", stagger: 0.06 }, 26.25);
+          tl.to("#finger", { x: "+=300", y: "+=160", opacity: 0, duration: 0.55, ease: "power2.in" }, 25.9);
 
-          // ---------------- Scene 5 (31 to 41): one reminder ----------------
-          swapPhone(30.5, "#scr-review, #rv-done", "#scr-chat2");
-          whoIn("who2", 31.45, 40.5);
-          capIn("cap5", 31.9, 40.45);
-          // a few days go by
-          tl.to("#chip2", { opacity: 1, duration: 0.3, ease: "power2.out" }, 33.0);
-          ["#dc0", "#dc1", "#dc2"].forEach((s, i) => {
-            const t = 33.0 + i * 0.85;
-            tl.fromTo(s, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, t);
-            if (i < 2) tl.to(s, { opacity: 0, y: -14, duration: 0.2, ease: "power2.in" }, t + 0.65);
+          // ---------------- Scene 5 (28 to 38): one reminder ----------------
+          swapPhone(27.5, "#scr-review, #rv-done", "#scr-chat2");
+          whoIn("who2", 28.45, 37.5);
+          capIn("cap5", 28.9, 37.45);
+          // a short pause, the first message fades back, and the reminder comes in
+          tl.to("#msgd1", { opacity: 0.55, duration: 0.6, ease: "power1.inOut" }, 30.7);
+          if (overflow2 > 0) tl.to("#chat-scroll2", { y: -overflow2, duration: 0.6, ease: "power2.inOut" }, 31.2);
+          pop("#msgd2 .bubble", 31.6, { from: 0.82, d: 0.45 });
+          tl.fromTo("#cta2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 31.95);
+
+          // ---------------- Scene 6 (38 to 43): a ready made picture by mail ----------------
+          swapPhone(37.5, "#scr-chat2", "#scr-mail");
+          whoIn("who3", 38.4, 42.5);
+          tl.fromTo("#ml-subj", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 38.35);
+          tl.fromTo("#ml-from", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 38.45);
+          tl.fromTo("#post", { opacity: 0, scale: 0.88, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.5)" }, 38.7);
+          capIn("cap6", 38.8, 42.45);
+          tl.fromTo("#post-stars svg", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", stagger: 0.07 }, 39.05);
+          tl.fromTo("#post-txt", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 39.5);
+          tl.fromTo("#ml-dl", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 39.8);
+          tl.to("#post", { scale: 1.02, duration: 1.1, ease: "sine.inOut", repeat: 1, yoyo: true }, 40.2);
+          tl.to("#phone", { y: 1900, duration: 0.55, ease: "power3.in" }, 42.5);
+          tl.set("#phone", { visibility: "hidden" }, 43.07);
+
+          // ---------------- Scene 7 (43 to 53): what the reviews give the shop ----------------
+          tl.fromTo("#pf", { opacity: 0, y: 70, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 43.05);
+          tl.fromTo("#pf-stars svg", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.2)", stagger: 0.08 }, 43.45);
+          ["#val1", "#val2", "#val3"].forEach((sel, i) => {
+            const t = 44.2 + i * 2.6;
+            tl.fromTo(sel, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, t);
+            tl.fromTo(sel + " .val-ic", { scale: 0.4, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, t + 0.1);
           });
-          if (overflow2 > 0) tl.to("#chat-scroll2", { y: -overflow2, duration: 0.6, ease: "power2.inOut" }, 35.35);
-          pop("#msgd2 .bubble", 35.7, { from: 0.82, d: 0.45 });
-          tl.fromTo("#cta2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 36.05);
+          tl.to("#pf, .val", { opacity: 0, y: -40, duration: 0.35, ease: "power2.in", stagger: 0.04 }, 52.5);
 
-          // ---------------- Scene 6 (41 to 48): a ready made picture by mail ----------------
-          swapPhone(40.5, "#scr-chat2", "#scr-mail");
-          whoIn("who3", 41.45, 47.5);
-          tl.fromTo("#ml-subj", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 41.5);
-          tl.fromTo("#ml-from", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 41.65);
-          tl.fromTo("#post", { opacity: 0, scale: 0.88, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.5)" }, 42.0);
-          capIn("cap6", 42.0, 47.4);
-          tl.fromTo("#post-stars svg", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)", stagger: 0.09 }, 42.5);
-          tl.fromTo("#post-txt", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 43.1);
-          tl.fromTo("#ml-dl", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 43.5);
-          tl.to("#post", { scale: 1.02, duration: 1.6, ease: "sine.inOut", repeat: 1, yoyo: true }, 44.0);
-
-          // ---------------- Scene 7 (48 to 55): end ----------------
-          tl.to("#phone", { y: 1900, duration: 0.6, ease: "power3.in" }, 47.5);
-          tl.set("#phone", { visibility: "hidden" }, 48.12);
-          tl.fromTo("#end-l1", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 48.25);
-          tl.fromTo("#end-l2", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 48.75);
-          tl.fromTo("#end-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 49.35);
-          tl.fromTo("#end-by", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 49.75);
-          tl.to("#end", { scale: 1.025, duration: 5, ease: "sine.inOut", transformOrigin: "50% 50%" }, 49.6);
+          // ---------------- Scene 8 (53 to 59): end ----------------
+          tl.fromTo("#end-l1", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 53.15);
+          tl.fromTo("#end-l2", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 53.55);
+          tl.fromTo("#end-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power3.inOut" }, 54.1);
+          tl.fromTo("#end-by", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 54.45);
+          tl.to("#end", { scale: 1.025, duration: 4.4, ease: "sine.inOut", transformOrigin: "50% 50%" }, 54.4);
 
           window.__timelines = window.__timelines || {};
           window.__timelines["main"] = tl;
