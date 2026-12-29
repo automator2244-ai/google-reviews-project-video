@@ -1,0 +1,35 @@
+{
+  "fps": 30,
+  "comment": "audio_in = seconds on the sound of that source file. me_offset: the opening's sound starts 0.4086 s after its picture. neil_lag: Neil's sound is ~0.115 s behind his lips in the recording.",
+  "me_offset": 0.408604,
+  "neil_lag": 0.115,
+  "segments": [
+    { "id": "A", "src": "me", "audio_in": 1.240, "frames": 37 },
+    { "id": "B", "src": "me", "audio_in": 2.640, "frames": 27 },
+    { "id": "C", "src": "me", "audio_in": 3.690, "frames": 17 },
+    { "id": "N", "src": "neil", "audio_in": 3.240, "frames": 340 }
+  ],
+  "end_frames": 120,
+  "beat": 0.54,
+  "whip": [79, 86],
+  "focus": [93, 121],
+  "neil_shots": [[81, 1.12, -40], [147, 1.05, 0], [210, 1.12, -60], [250, 1.05, 0], [329, 1.12, -92], [389, 1.0, 0]],
+  "hook": ["5 כוכבים בגוגל?", "*זה לא מספיק*"],
+  "ai_line": "מה קובע אם AI ימליץ עליכם",
+  "label": ["ניל פאטל", "מומחה שיווק"],
+  "credit": "@neilpatel",
+  "cards": { "a": ["4.2", "300 ביקורות"], "b": ["5.0", "15 ביקורות"], "a_in": 93, "dock": 111, "b_in": 161, "win": 188, "out": 218 },
+  "date": { "label": "ביקורת אחרונה:", "year": "2023", "in": 274, "gray": 306, "out": 372 },
+  "captions": [
+    { "from": 0,   "to": 37,  "who": "top", "lines": ["יש לכם *חמישה כוכבים?*"] },
+    { "from": 37,  "to": 64,  "who": "me", "lines": ["אל תקשיבו *לי*"] },
+    { "from": 64,  "to": 79,  "who": "me", "lines": ["תקשיבו *לו*"] },
+    { "from": 85,  "to": 147, "who": "neil", "lines": ["*300* ביקורות בציון *4.2*"] },
+    { "from": 147, "to": 209, "who": "neil", "lines": ["*מנצחות* 15 ביקורות", "בציון 5"] },
+    { "from": 209, "to": 249, "who": "neil", "lines": ["והדבר השני הוא *התאריך*"] },
+    { "from": 249, "to": 329, "who": "neil", "lines": ["עסק שהביקורת האחרונה", "שלו *מ-2023*"] },
+    { "from": 329, "to": 389, "who": "neil", "lines": ["מעלה שאלה שאף אחד", "*לא יודע לענות* עליה"] },
+    { "from": 389, "to": 421, "who": "neil", "lines": ["המקום הזה בכלל", "*עוד פעיל?*"] }
+  ],
+  "end": { "title": ["ממתי הביקורת", "האחרונה שלכם?"], "body": "אני עוזר לעסקים לקבל ביקורות בגוגל באופן קבוע.", "button": "כתבו לי \"ביקורות\" בהודעה", "footer": ["בניה", "@ez.path.ai", "ezpath-ai.com"] }
+}
