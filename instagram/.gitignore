@@ -10,3 +10,13 @@ prototypes/*/.reel.hf-transaction-*/
 repost/*/build/
 footage/*.mp4
 tools/__pycache__/
+
+# Video and audio files stay out of git. A reel that must be published from GitHub (queue/) is added with: git add -f
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.aac
+hormozi-reel/work/

@@ -1,0 +1,47 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8">
+<link rel="stylesheet" href="../brand/brand.css"><script src="../brand/endcard.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:transparent}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Heebo;color:#fff}
+#s>div{position:absolute}
+#hook{left:120px;right:120px;top:232px;background:var(--bg);border-radius:36px;text-align:center;padding:24px 20px 34px}
+#hook p{margin:0;font-weight:800;font-size:96px;line-height:1.1}
+#hook div{display:flex;justify-content:center;gap:14px;margin-top:16px}#hook svg{width:72px;height:72px}
+#label{right:120px;top:236px;background:var(--bg);border-radius:22px;padding:16px 30px 18px;border-right:10px solid var(--accent);text-align:right}
+#label b{display:block;font-weight:800;font-size:54px;line-height:1.15}#label span{font-weight:500;font-size:38px;line-height:1.2;color:var(--muted)}
+#cards{left:60px;right:120px;top:226px;display:flex;gap:22px;direction:rtl}
+.card{flex:1 1 0;height:92px;border-radius:24px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:var(--bg)}
+.card .n{display:flex;align-items:center;gap:10px;font-weight:800;font-size:56px;line-height:1}.card svg{width:42px;height:42px}
+.card .c{font-weight:600;font-size:38px;line-height:1;white-space:nowrap}
+#cb{background:#fff;color:var(--bg);box-shadow:0 0 0 6px var(--accent)}
+#cap{left:0;right:0;display:flex;justify-content:center}
+#cap p{margin:0;max-width:840px;font-weight:800;line-height:1.12;text-align:center;white-space:nowrap;background:rgba(3,14,10,.66);border-radius:22px;padding:6px 26px 12px;text-shadow:0 3px 8px rgba(0,0,0,.65)}
+#cap em{font-style:normal;color:var(--accent)}
+#credit{left:80px;top:1482px;font-weight:600;font-size:34px;text-shadow:0 2px 6px #000;opacity:.9}
+#end{inset:0}
+</style><body><div id="s"><div id="hook"></div><div id="label"></div><div id="cards"></div><div id="cap"></div><div id="credit" dir="ltr"></div><div id="end"></div></div>
+<script>
+const $=(i)=>document.getElementById(i),S=(on)=>`<svg viewBox="0 0 100 100"><path d="${BrandEndcard.STAR}" fill="var(--star${on?"":"-off"})"/></svg>`;
+const cl=(x)=>Math.max(0,Math.min(1,x)),ease=(x)=>1-Math.pow(1-cl(x),3);let P,segs,end,T;
+const num=(s)=>s.replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/\d[\d.,]*\d|\d/g,"<bdi>$&</bdi>");
+window.init=async(plan)=>{P=plan;let f=0;segs=P.segments.map(s=>{const r={...s,t0:f/P.fps,t1:(f+s.frames)/P.fps};f+=s.frames;return r});T=f/P.fps;
+ const at=(a)=>{const s=segs.find(s=>s.shot!="wide"&&a>=s.audio_in-1e-6&&a<=s.audio_in+s.frames/P.fps+.05);return s.t0+a-s.audio_in};
+ P.captions.forEach(c=>{const s=segs.find(s=>s.id==c.seg);c.a=s.t0+c.in-s.audio_in;c.b=Math.min(s.t1,s.t0+c.out-s.audio_in);if(s.t1-c.b<.08)c.b=s.t1;c.me=s.shot=="me"});
+ P.label.a=at(P.label.in);P.label.b=at(P.label.out);const k=P.cards;k.a.t=at(k.a.in);k.b.t=at(k.b.in);k.b.f=at(k.b.focus);k.t1=segs.find(s=>s.id=="alex1").t1;
+ $("hook").innerHTML=`<p>${P.hook.lines.join("<br>")}</p><div>${[1,0,0,0,0].map(S).join("")}</div>`;
+ $("label").innerHTML=`<b>${P.label.name},</b><span>${P.label.role}</span>`;
+ $("cards").innerHTML=["a","b"].map(i=>`<div class="card" id="c${i}"><div class="n"><bdi>${k[i].score}</bdi>${S(1)}</div><div class="c">${num(k[i].count)}</div></div>`).join("");
+ $("credit").textContent=P.credit;end=BrandEndcard.mount($("end"));await document.fonts.ready;await Promise.all(["800 60px Heebo","600 60px Heebo","500 60px Heebo","700 60px Heebo"].flatMap(f=>[document.fonts.load(f,"א"),document.fonts.load(f,"a1")]));return {T,segs}};
+const show=(e,o)=>{e.style.visibility=o>0?"visible":"hidden";e.style.opacity=o};let last;
+window.seek=(t)=>{t+=1e-6;const fin=t>=T,st=t<segs[2].t0;
+ show($("end"),fin?1:0);if(fin)end.seek(t-T);
+ show($("hook"),!fin&&t<segs[1].t1?1:0);
+ const lp=ease((t-P.label.a)/.2);show($("label"),t>=P.label.a&&t<P.label.b?cl(lp*1.5):0);$("label").style.transform=`translateX(${(1-lp)*60}px)`;
+ const k=P.cards,on=t<k.t1;["a","b"].forEach(i=>{const p=(t-k[i].t)/.22,e=ease(p);show($("c"+i),on&&p>=0?cl(p*3):0);
+  let sc=.8+.2*e;if(i=="b")sc+=.05*ease((t-k.b.f)/.15)*(1-.6*ease((t-k.b.f-.15)/.25));if(i=="a"&&t>k.b.t)$("ca").style.filter="brightness(.8)";else if(i=="a")$("ca").style.filter="";$("c"+i).style.transform=`scale(${sc})`});
+ show($("credit"),!fin&&t>=segs[1].t0?1:0);
+ const c=!fin&&P.captions.find(c=>t>=c.a&&t<c.b);show($("cap"),c?1:0);
+ if(c&&last!==c){$("cap").innerHTML=`<p>${c.lines.map(num).join("<br>")}</p>`;const p=$("cap").firstChild;let z=c.me?76:c.lines.length>1?68:78;p.style.fontSize=z+"px";while(p.scrollWidth>840&&z>60){z--;p.style.fontSize=z+"px"}
+  const mid=c.me?1448:1343;$("cap").style.justifyContent=c.me?"flex-end":"center";$("cap").style.paddingLeft=c.me?"50px":0;$("cap").style.top=(mid-p.offsetHeight/2)+"px";last=c}
+};
+</script></body></html>

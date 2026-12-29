@@ -1,0 +1,32 @@
+{
+  "fps": 30,
+  "av_lag": 0.09,
+  "comment": "All times are seconds on the AUDIO of the source recording. The picture is read av_lag earlier, because the sound in the file is about 0.09 s late against the lips.",
+  "segments": [
+    { "id": "me",    "audio_in": 1.24,  "frames": 29,  "shot": "me" },
+    { "id": "him",   "audio_in": 2.50,  "frames": 23,  "shot": "wide", "picture_end_at": 7.93 },
+    { "id": "alex1", "audio_in": 7.93,  "frames": 206, "shot": "tight" },
+    { "id": "alex2", "audio_in": 15.38, "frames": 239, "shot": "tight" }
+  ],
+  "end_frames": 135,
+  "punch": [ [7.93, 1.0], [10.605, 1.12], [12.765, 1.0], [15.38, 1.12], [18.1, 1.0], [20.84, 1.12] ],
+  "hook": { "lines": ["קיבלתם כוכב אחד", "בגוגל?"], "in": 0, "out": 1.733 },
+  "label": { "name": "אלכס הורמוזי", "role": "יזם ומשקיע", "in": 7.93, "out": 9.74 },
+  "credit": "@hormozi",
+  "cards": {
+    "a": { "score": "5.0", "count": "ביקורת אחת", "in": 9.9 },
+    "b": { "score": "4.6", "count": "1,000 ביקורות", "in": 12.08, "focus": 13.55 },
+    "out": 14.79
+  },
+  "captions": [
+    { "seg": "me",    "in": 1.24,  "out": 2.21,  "lines": ["אל תקשיבו", "*לי*"] },
+    { "seg": "him",   "in": 2.50,  "out": 3.27,  "lines": ["תקשיבו *לו*"] },
+    { "seg": "alex1", "in": 7.93,  "out": 10.605, "lines": ["אם הייתם רואים עסק עם", "ביקורת אחת של *5 כוכבים*"] },
+    { "seg": "alex1", "in": 10.605, "out": 12.765, "lines": ["ועסק אחר", "עם *1,000 ביקורות*"] },
+    { "seg": "alex1", "in": 12.765, "out": 14.80, "lines": ["וציון *4.6*"] },
+    { "seg": "alex2", "in": 15.38, "out": 16.72, "lines": ["ה-*0.4* שחסר לו"] },
+    { "seg": "alex2", "in": 16.72, "out": 19.50, "lines": ["זה מכמה ביקורות בודדות", "של *כוכב אחד*"] },
+    { "seg": "alex2", "in": 19.50, "out": 20.84, "lines": ["אבל מה שאתם צריכים", "זה *כמות*"] },
+    { "seg": "alex2", "in": 20.84, "out": 23.36, "lines": ["כי בסוף, לזה אנשים", "*מאמינים* עוד יותר"] }
+  ]
+}

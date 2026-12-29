@@ -1,0 +1,13 @@
+/* EZ.Path.AI reels: fonts and colours. Reuse in every new reel. */
+@font-face { font-family: Heebo; font-weight: 100 900; src: url(fonts/heebo-hebrew.woff2) format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: Heebo; font-weight: 100 900; src: url(fonts/heebo-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+:root {
+  --bg: #04281C;        /* dark green, end screen and boxes */
+  --accent: #F49841;    /* orange, buttons and highlighted words */
+  --star: #FFC531;      /* full star */
+  --star-off: #6F7D77;  /* empty star */
+  --text: #FFFFFF;
+  --muted: #B9CFC5;
+  /* free of Instagram buttons on a 1080x1920 reel */
+  --safe-top: 220px; --safe-bottom: 380px; --safe-right: 120px;
+}
