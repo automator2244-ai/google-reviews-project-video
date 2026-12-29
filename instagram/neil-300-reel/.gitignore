@@ -6,3 +6,4 @@ work/
 *.mp3
 *.m4a
 *.aac
+__pycache__/
