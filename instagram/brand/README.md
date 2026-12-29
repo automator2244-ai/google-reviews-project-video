@@ -1,6 +1,6 @@
 # מותג לריילס של EZ.Path.AI
 
-- `brand.css`: הגופן (Heebo), הצבעים ושולי הבטיחות של אינסטגרם. ירוק כהה `#04281C`, כתום `#F49841`, כוכב `#FFC531`.
-- `endcard.js`: מסך הסיום (4.5 שניות). `BrandEndcard.mount(element, { title, body, button, footer })` ואז `seek(seconds)`. בלי טקסטים משלכם הוא מציג את נוסח ברירת המחדל.
+- `brand.css`: הגופנים (Heebo לכתוביות; Frank Ruhl Libre, Assistant ו-JetBrains Mono למסך הסיום), הצבעים ושולי הבטיחות של אינסטגרם. ירוק כהה `#04281C`, כתום `#F49841`, כוכב `#FFC531`.
+- `endcard.js`: מסך הסיום (4.5 שניות), באותו עיצוב של כרטיס הסיום בסרטוני ההסבר (`google-reviews-general/cards/outro.html`): רקע בהיר, תמונה של בניה, כותרת סריף וכפתור ירוק. בניה ביקש את זה במקום מסך ירוק כהה. `BrandEndcard.mount(element, { name, title, body, button, handle, site })`, מחכים ל-`ready`, ואז `seek(seconds)`. בלי טקסטים משלכם הוא מציג את נוסח ברירת המחדל.
 - `endcard.html`: תצוגה מקדימה בדפדפן.
-- `fonts/`: הגופן והרישיון שלו (OFL).
+- `fonts/`: הגופנים והרישיון שלהם (OFL). `bnaya.jpg`: התמונה במסך הסיום.

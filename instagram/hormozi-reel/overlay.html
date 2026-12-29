@@ -31,7 +31,7 @@ window.init=async(plan)=>{P=plan;let f=0;segs=P.segments.map(s=>{const r={...s,t
  $("hook").innerHTML=`<p>${P.hook.lines.join("<br>")}</p><div>${[1,0,0,0,0].map(S).join("")}</div>`;
  $("label").innerHTML=`<b>${P.label.name},</b><span>${P.label.role}</span>`;
  $("cards").innerHTML=["a","b"].map(i=>`<div class="card" id="c${i}"><div class="n"><bdi>${k[i].score}</bdi>${S(1)}</div><div class="c">${num(k[i].count)}</div></div>`).join("");
- $("credit").textContent=P.credit;end=BrandEndcard.mount($("end"));await document.fonts.ready;await Promise.all(["800 60px Heebo","600 60px Heebo","500 60px Heebo","700 60px Heebo"].flatMap(f=>[document.fonts.load(f,"א"),document.fonts.load(f,"a1")]));return {T,segs}};
+ $("credit").textContent=P.credit;end=BrandEndcard.mount($("end"));await end.ready;await document.fonts.ready;await Promise.all(["800 60px Heebo","600 60px Heebo","500 60px Heebo","700 60px Heebo"].flatMap(f=>[document.fonts.load(f,"א"),document.fonts.load(f,"a1")]));return {T,segs}};
 const show=(e,o)=>{e.style.visibility=o>0?"visible":"hidden";e.style.opacity=o};let last;
 window.seek=(t)=>{t+=1e-6;const fin=t>=T,st=t<segs[2].t0;
  show($("end"),fin?1:0);if(fin)end.seek(t-T);

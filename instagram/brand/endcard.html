@@ -1,4 +1,4 @@
 <!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><title>מסך סיום</title>
 <link rel="stylesheet" href="brand.css"><script src="endcard.js"></script>
 <body style="margin:0;background:#111"><div id="r" style="position:relative;width:1080px;height:1920px"></div>
-<script>const e=BrandEndcard.mount(document.getElementById("r"));const s=performance.now();(function f(){e.seek(((performance.now()-s)/1000)%4.5);requestAnimationFrame(f)})();</script></body></html>
+<script type="module">const e=BrandEndcard.mount(document.getElementById("r"));await e.ready;const s=performance.now();(function f(){e.seek(((performance.now()-s)/1000)%4.5);requestAnimationFrame(f)})();</script></body></html>
